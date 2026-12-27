@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>الأقسام | ختم</title>
+  <meta name="description" content="استعرض أقسام منصة ختم: الأخبار، اللجان، العروض، الوظائف، المكتبة، والخدمات التعليمية مع بحث وتصفية وترتيب.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/192.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav aria-label="مسار الصفحة">
+          <ol class="crumbs">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><span id="crumb-here" aria-current="page">الأقسام</span></li>
+          </ol>
+        </nav>
+        <h1 id="list-title">الأقسام</h1>
+        <p id="list-desc">استعرض محتوى المنصة المنشور فقط.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div id="list-loading" class="loading" role="status">جارٍ تحميل المحتوى…</div>
+
+        <div id="list-invalid" hidden>
+          <div class="empty-state">
+            <strong>القسم غير موجود</strong>
+            <p>الرابط الذي فتحته لا يشير إلى قسم صحيح. يمكنك العودة إلى الصفحة الرئيسية أو استعراض كل المحتوى.</p>
+            <p><a class="btn" href="index.html">الصفحة الرئيسية</a> <a class="btn btn-secondary" href="list.html?type=all">كل المحتوى</a></p>
+          </div>
+        </div>
+
+        <div id="list-content" hidden>
+          <div class="toolbar" role="search">
+            <div class="field">
+              <label for="search">البحث</label>
+              <div class="search-box">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.2 16.2"/></svg>
+                <input id="search" type="search" placeholder="اكتب كلمة للبحث…" autocomplete="off">
+              </div>
+            </div>
+            <div class="field" id="filter-field" hidden>
+              <label for="filter" id="filter-label">تصفية</label>
+              <select id="filter"></select>
+            </div>
+            <div class="field">
+              <label for="sort">الترتيب</label>
+              <select id="sort">
+                <option value="new">الأحدث أولًا</option>
+                <option value="old">الأقدم أولًا</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <p id="list-info" class="m-0" role="status" aria-live="polite"></p>
+            <button class="link-btn" id="clear-filters" type="button" hidden>مسح البحث والتصفية</button>
+          </div>
+
+          <div class="posts-grid" id="list"></div>
+
+          <nav class="pagination" aria-label="تصفح الصفحات">
+            <button class="btn btn-secondary" id="prev" type="button">السابق</button>
+            <span id="page-indicator" class="muted small"></span>
+            <button class="btn btn-secondary" id="next" type="button">التالي</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/list.js"></script>
+</body>
+</html>

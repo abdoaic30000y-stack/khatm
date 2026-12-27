@@ -1,0 +1,92 @@
+[
+  {
+    "id": "R-0001",
+    "member_id": "M-0001",
+    "service": "renew",
+    "stage": "approved",
+    "missing_docs": "",
+    "note": "تم التحقق من السداد",
+    "created": "2026-12-01",
+    "updated": "2026-12-05"
+  },
+  {
+    "id": "R-0002",
+    "member_id": "M-0002",
+    "service": "certificate",
+    "stage": "ready",
+    "missing_docs": "",
+    "note": "الشهادة جاهزة بمكتب خدمة الأعضاء",
+    "created": "2026-11-20",
+    "updated": "2026-12-08"
+  },
+  {
+    "id": "R-0003",
+    "member_id": "M-0006",
+    "service": "renew",
+    "stage": "review",
+    "missing_docs": "إيصال سداد الاشتراك السنوي",
+    "note": "",
+    "created": "2026-12-18",
+    "updated": "2026-12-22"
+  },
+  {
+    "id": "R-0004",
+    "member_id": "M-0005",
+    "service": "renew",
+    "stage": "ready",
+    "missing_docs": "",
+    "note": "يمكن استلام إيصال التجديد",
+    "created": "2026-12-10",
+    "updated": "2026-12-19"
+  },
+  {
+    "id": "R-0005",
+    "member_id": "M-0009",
+    "service": "replace_card",
+    "stage": "received",
+    "missing_docs": "",
+    "note": "",
+    "created": "2026-12-24",
+    "updated": "2026-12-24"
+  },
+  {
+    "id": "R-0006",
+    "member_id": "M-0003",
+    "service": "certificate",
+    "stage": "received",
+    "missing_docs": "",
+    "note": "",
+    "created": "2026-12-25",
+    "updated": "2026-12-25"
+  },
+  {
+    "id": "R-0007",
+    "member_id": "M-0014",
+    "service": "renew",
+    "stage": "approved",
+    "missing_docs": "",
+    "note": "",
+    "created": "2026-12-02",
+    "updated": "2026-12-06"
+  },
+  {
+    "id": "R-0008",
+    "member_id": "M-0011",
+    "service": "replace_card",
+    "stage": "review",
+    "missing_docs": "إيصال سداد الرسوم",
+    "note": "",
+    "created": "2026-12-15",
+    "updated": "2026-12-20"
+  },
+  {
+    "id": "R-0009",
+    "member_id": "M-0001",
+    "service": "replace_card",
+    "stage": "received",
+    "missing_docs": "",
+    "note": "",
+    "created": "2026-12-22",
+    "updated": "2026-12-22"
+  }
+]

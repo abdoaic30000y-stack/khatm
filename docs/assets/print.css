@@ -1,0 +1,63 @@
+/* تنسيق نسخ الطباعة HTML لوثائق مشروع «ختم» — تُفتح من docs/*.html */
+@font-face { font-family: 'IBM Plex Sans Arabic'; src: url('../../fonts/ibm-plex-sans-arabic-400-arabic.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; src: url('../../fonts/ibm-plex-sans-arabic-500-arabic.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; src: url('../../fonts/ibm-plex-sans-arabic-600-arabic.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; src: url('../../fonts/ibm-plex-sans-arabic-700-arabic.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+html { direction: rtl; }
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; padding: 28px 32px 60px; max-width: 1040px; background: #FFFFFF; color: #1F2937;
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 15px; line-height: 1.85;
+}
+h1, h2, h3 { color: #0B2545; line-height: 1.45; break-after: avoid; page-break-after: avoid; }
+h1 { font-size: 27px; font-weight: 700; margin: 4px 0 16px; padding-bottom: 8px; border-bottom: 3px solid #1F4E79; }
+h2 { font-size: 20px; font-weight: 700; color: #1F4E79; margin: 24px 0 8px; }
+h3 { font-size: 16px; font-weight: 600; margin: 18px 0 6px; }
+p { margin: 0 0 10px; text-align: right; }
+blockquote {
+  margin: 12px 0 16px; padding: 10px 16px; background: #FFF8E7; border-right: 5px solid #D69E2E;
+  border-radius: 6px; color: #4A3A18;
+}
+blockquote p { margin: 0; }
+.table-wrap { width: 100%; overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.8px; line-height: 1.6; }
+th, td { border: 1px solid #C9D6E4; padding: 6px 8px; text-align: right; vertical-align: top; }
+th { background: #0B2545; color: #FFFFFF; font-weight: 600; }
+tbody tr:nth-child(even) td { background: #F4F7FB; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+code {
+  font-family: Consolas, 'Courier New', monospace; font-size: 0.9em; background: #EEF2F7; color: #0B3D6B;
+  padding: 1px 4px; border-radius: 3px; direction: ltr; unicode-bidi: embed;
+}
+pre {
+  direction: ltr; text-align: left; background: #F3F6FA; border: 1px solid #D5DEE8; border-radius: 8px;
+  padding: 12px 14px; margin: 10px 0 16px; overflow-x: auto; line-height: 1.6; font-size: 13px;
+}
+pre code { background: none; padding: 0; color: #1F2937; font-size: inherit; direction: ltr; unicode-bidi: normal; }
+figure { margin: 12px 0 18px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+figure img { max-width: 100%; height: auto; border: 1px solid #D5DEE8; border-radius: 8px; background: #FFFFFF; }
+figcaption { font-size: 12.5px; color: #64748B; margin-top: 6px; text-align: center; line-height: 1.6; }
+p.li { padding-right: 1.4em; text-indent: -1.4em; margin-bottom: 5px; }
+.li-mark { font-weight: 600; color: #1F4E79; }
+hr { border: none; border-top: 1px solid #D5DEE8; margin: 18px 0; }
+.page-break { break-before: page; page-break-before: always; }
+strong { font-weight: 700; color: #0B2545; }
+th strong { color: #FFFFFF; }
+
+@media print {
+  @page { size: A4; margin: 15mm 13mm; }
+  body { max-width: none; padding: 0; font-size: 10.6pt; line-height: 1.6; }
+  h1 { font-size: 20pt; margin-top: 0; }
+  h2 { font-size: 14pt; margin-top: 14pt; }
+  h3 { font-size: 11.5pt; }
+  p { margin-bottom: 5pt; }
+  table { font-size: 8.6pt; }
+  th, td { padding: 3pt 4pt; }
+  .table-wrap { overflow: visible; margin: 6pt 0 10pt; }
+  pre { font-size: 8.6pt; page-break-inside: avoid; }
+  figure { margin: 6pt 0 8pt; }
+  figcaption { font-size: 8.6pt; }
+  a { color: inherit; text-decoration: none; }
+  blockquote { padding: 6pt 10pt; margin: 6pt 0 9pt; }
+}

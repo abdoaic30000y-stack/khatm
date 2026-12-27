@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>طلباتي | ختم</title>
+  <meta name="description" content="قدّم طلب تجديد العضوية أو بدل فاقد للكارنيه أو شهادة وتابع مراحل الطلب في منصة ختم.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/192.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body hidden>
+  <main id="main" class="app-main" tabindex="-1">
+    <div class="wrap">
+      <section class="card" aria-labelledby="svc-title">
+        <div class="panel__head">
+          <div>
+            <h1 id="svc-title" class="h-lg">الخدمات والطلبات</h1>
+            <p class="muted m-0">اختر الخدمة المطلوبة وقدّم طلبك؛ سيصلك إشعار فور استلام الطلب وعند كل تحديث في مرحلته.</p>
+          </div>
+        </div>
+        <div id="requests-alert" hidden></div>
+        <div class="request-services" id="services"></div>
+        <div class="alert info" role="note">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 11v5.2M12 7.8h.01"/></svg>
+          <div class="alert__text">الأوراق المعروضة للتوضيح فقط. لا يلزم رفع مستندات في النموذج التجريبي؛ أحضرها معك عند مراجعة النقابة. جميع الطلبات هنا تجريبية.</div>
+        </div>
+      </section>
+
+      <section class="admin-section" aria-labelledby="mine-title">
+        <div class="page-head">
+          <div>
+            <h2 id="mine-title" class="h-lg">طلباتي</h2>
+            <p class="muted m-0" id="mine-count" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="request-list" id="my-requests"><p class="loading">جارٍ تحميل الطلبات…</p></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/member.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/requests.js"></script>
+</body>
+</html>

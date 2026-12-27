@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>المساعد الذكي | ختم</title>
+  <meta name="description" content="مساعد بحث ذكي يجيب عن الأسئلة الشائعة لخدمات نقابة المهندسين بالبحيرة مع الأوراق المطلوبة.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/192.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav aria-label="مسار الصفحة">
+          <ol class="crumbs">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><span aria-current="page">المساعد الذكي</span></li>
+          </ol>
+        </nav>
+        <h1>المساعد الذكي</h1>
+        <p>مساعد بحث يعتمد على الأسئلة الشائعة ليجيبك عن خدمات النقابة والأوراق المطلوبة — يعمل محليًا على جهازك دون إرسال أي بيانات لجهة خارجية.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="assistant-grid">
+          <div class="card chat-card">
+            <div class="chat-card__head">
+              <span class="notice__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4.5V8M9 13h.01M15 13h.01M9 16h6"/><circle cx="12" cy="3" r="1.2"/></svg></span>
+              <div><strong>مساعد ختم البحثي</strong><span>بحث محلي في قاعدة المعرفة — بدون اتصال بخدمة خارجية</span></div>
+            </div>
+            <div class="chat" id="chat" role="log" aria-live="polite" aria-label="المحادثة"></div>
+            <form class="chat-form" id="chat-form" novalidate>
+              <label class="visually-hidden" for="chat-input">اكتب سؤالك</label>
+              <input id="chat-input" type="text" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك… مثال: كيف أجدد عضويتي؟" required>
+              <button class="btn" id="chat-send" type="submit">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5L10.8 13.2M21.5 2.5l-6.8 19-3.9-8.3-8.3-3.9 19-6.8z"/></svg>
+                <span class="btn-text">إرسال</span>
+              </button>
+            </form>
+          </div>
+
+          <aside class="assistant-side">
+            <div class="card card--pad-sm">
+              <h2 class="h-sm">قبل أن تبدأ</h2>
+              <div class="stack">
+                <div class="alert info">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 11v5.2M12 7.8h.01"/></svg>
+                  <div class="alert__text">هذا مساعد بحث يعتمد على أسئلة شائعة، وليس نموذج ذكاء اصطناعي توليدي. الإجابات إرشادية.</div>
+                </div>
+                <div class="alert warn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></svg>
+                  <div class="alert__text">لا تكتب بياناتك الشخصية هنا.</div>
+                </div>
+                <div class="alert ok">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.3c2.9.3 5 2.5 5 5.2"/></svg>
+                  <div class="alert__text">لأي حالة خاصة تواصل مع الموظف المختص من <a href="contact.html">صفحة التواصل</a>.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card--pad-sm">
+              <h2 class="h-sm">جرّب أحد هذه الأسئلة</h2>
+              <div class="chips" id="chips">
+                <button class="chip" type="button">كيف أجدد عضويتي؟</button>
+                <button class="chip" type="button">كارت بدل فاقد</button>
+                <button class="chip" type="button">ازاي اجدد اشتراكي</button>
+                <button class="chip" type="button">عايز شهادة خبرة</button>
+                <button class="chip" type="button">مواعيد العمل ايه؟</button>
+                <button class="chip" type="button">تأمين صحي وعلاج</button>
+                <button class="chip" type="button">السجل الهندسي</button>
+                <button class="chip" type="button">اثبت التطبيق على الموبايل</button>
+              </div>
+            </div>
+
+            <div class="card card--pad-sm card--flat">
+              <h2 class="h-sm">كيف يعمل؟</h2>
+              <p class="muted small m-0">يطابق سؤالك مع كلمات مفتاحية في قاعدة معرفة من صياغة الفريق (أسئلة شائعة تجريبية)، ولا يفهم السياق ولا يجيب عن أسئلة غير محفوظة. الأسئلة غير المفهومة تُسجَّل بدون بيانات شخصية لتحسين القاعدة.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="js/pages/assistant.js"></script>
+</body>
+</html>

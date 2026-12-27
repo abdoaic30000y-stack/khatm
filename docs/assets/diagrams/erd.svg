@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1340" width="1700" height="1340" font-family="'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F4E79"/></marker>
+  <marker id="arrowd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B7791F"/></marker>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="112%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0B2545" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="1700" height="1340" fill="#F5F7FA"/>
+<text x="1660" y="48" direction="rtl" text-anchor="start" font-size="31" font-weight="700" fill="#0B2545">هيكل قاعدة البيانات (ERD) — منصة «ختم»</text>
+<text x="1660" y="82" direction="rtl" text-anchor="start" font-size="16.5" fill="#4B5B70">تسعة جداول: سبعة ملفات JSON أصلية + سجلان يُنشآن أثناء التشغيل (audit_log و chat_log). العلاقات المنطقية تتحول إلى مفاتيح أجنبية في PostgreSQL.</text>
+<text x="1660" y="108" direction="rtl" text-anchor="start" font-size="14.5" fill="#4B5B70">● أخضر: مفتاح أساسي أو أجنبي أو فريد   ● بني: حقل منطقي أو nullable أو فريد   ● رمادي: حقل عادي   ·   كل المعرّفات نصوص مثل M-0001 و C-0001</text>
+
+<line x1="1210" y1="300" x2="1026" y2="300" stroke="#1F4E79" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="1118" y="286" direction="ltr" text-anchor="middle" font-size="13" fill="#1F4E79" font-weight="600">member_id → members.id</text>
+<line x1="820" y1="470" x2="820" y2="514" stroke="#1F4E79" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="832" y="499" direction="ltr" text-anchor="start" font-size="14" fill="#1F4E79" font-weight="700">1 : N</text>
+<path d="M620 390 H525 V1060 H614" fill="none" stroke="#1F4E79" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="535" y="772" direction="ltr" text-anchor="middle" font-size="13" fill="#1F4E79" font-weight="600" transform="rotate(-90 535 772)">1 : N — complaints.member_id</text>
+<line x1="1330" y1="470" x2="1330" y2="514" stroke="#1F4E79" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="1342" y="499" direction="ltr" text-anchor="start" font-size="13.5" fill="#1F4E79" font-weight="600">author / reviewer</text>
+<path d="M1610 330 H1672 V1010 H1616" fill="none" stroke="#1F4E79" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="1660" y="670" direction="ltr" text-anchor="middle" font-size="13" fill="#1F4E79" font-weight="600" transform="rotate(90 1660 670)">notifications.created_by → users.id</text>
+<line x1="230" y1="470" x2="230" y2="514" stroke="#1F4E79" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="242" y="499" direction="ltr" text-anchor="start" font-size="13.5" fill="#1F4E79" font-weight="600">faq_id (nullable)</text>
+<path d="M1020 380 H1080 V1292 H1420 V1276" fill="none" stroke="#B7791F" stroke-width="2.4" stroke-dasharray="8 6" marker-end="url(#arrowd)"/>
+<text x="1202" y="366" direction="rtl" text-anchor="start" font-size="13" fill="#8A5A12" font-weight="600">الجمهور: عضو محدد أو all</text>
+<text x="1408" y="1283" direction="rtl" text-anchor="start" font-size="13.5" fill="#8A5A12" font-weight="600">علاقة منطقية: الجمهور ← members.id أو all</text>
+<g filter="url(#shadow)">
+<rect x="1210" y="120" width="400" height="350" rx="14" fill="#FFFFFF" stroke="#C9D6E4" stroke-width="1.5"/>
+</g>
+<path d="M1224 120 H1596 A14 14 0 0 1 1610 134 V168 H1210 V134 A14 14 0 0 1 1224 120 Z" fill="#1F4E79"/>
+<text x="1596" y="151" direction="rtl" text-anchor="start" font-size="20" font-weight="700" fill="#FFFFFF">المستخدمون <tspan font-family="'Consolas','Courier New',monospace" font-size="14" font-weight="400" fill="#D9E2EC">users</tspan></text>
+<circle cx="1230" cy="189" r="3" fill="#1B7F3B"/>
+<text x="1240" y="194" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">id</text>
+<text x="1596" y="194" direction="ltr" text-anchor="end" font-size="12.5" fill="#1B7F3B">PK</text>
+<circle cx="1230" cy="210" r="3" fill="#1B7F3B"/>
+<text x="1240" y="215" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">email</text>
+<text x="1596" y="215" direction="ltr" text-anchor="end" font-size="12.5" fill="#1B7F3B">UQ</text>
+<circle cx="1230" cy="231" r="3" fill="#4B5B70"/>
+<text x="1240" y="236" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">salt</text>
+<circle cx="1230" cy="252" r="3" fill="#4B5B70"/>
+<text x="1240" y="257" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">pass_hash</text>
+<text x="1596" y="257" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">SHA-256 + salt</text>
+<circle cx="1230" cy="273" r="3" fill="#4B5B70"/>
+<text x="1240" y="278" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">role</text>
+<text x="1596" y="278" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">admin | editor | member</text>
+<circle cx="1230" cy="294" r="3" fill="#4B5B70"/>
+<text x="1240" y="299" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">member_id</text>
+<text x="1596" y="299" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">FK → members.id</text>
+<circle cx="1230" cy="315" r="3" fill="#4B5B70"/>
+<text x="1240" y="320" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">committees</text>
+<text x="1596" y="320" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">text[]</text>
+<circle cx="1230" cy="336" r="3" fill="#4B5B70"/>
+<text x="1240" y="341" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">created</text>
+<text x="1596" y="341" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">YYYY-MM-DD</text>
+<g filter="url(#shadow)">
+<rect x="620" y="120" width="400" height="350" rx="14" fill="#FFFFFF" stroke="#C9D6E4" stroke-width="1.5"/>
+</g>
+<path d="M634 120 H1006 A14 14 0 0 1 1020 134 V168 H620 V134 A14 14 0 0 1 634 120 Z" fill="#0B2545"/>
+<text x="1006" y="151" direction="rtl" text-anchor="start" font-size="20" font-weight="700" fill="#FFFFFF">الأعضاء <tspan font-family="'Consolas','Courier New',monospace" font-size="14" font-weight="400" fill="#D9E2EC">members</tspan></text>
+<circle cx="640" cy="189" r="3" fill="#1B7F3B"/>
+<text x="650" y="194" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">id</text>
+<text x="1006" y="194" direction="ltr" text-anchor="end" font-size="12.5" fill="#1B7F3B">PK</text>
+<circle cx="640" cy="210" r="3" fill="#4B5B70"/>
+<text x="650" y="215" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">name</text>
+<circle cx="640" cy="231" r="3" fill="#4B5B70"/>
+<text x="650" y="236" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">field</text>
+<text x="1006" y="236" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">التخصص</text>
+<circle cx="640" cy="252" r="3" fill="#4B5B70"/>
+<text x="650" y="257" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">branch</text>
+<text x="1006" y="257" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">الفرع</text>
+<circle cx="640" cy="273" r="3" fill="#4B5B70"/>
+<text x="650" y="278" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">joined</text>
+<text x="1006" y="278" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">تاريخ الانضمام</text>
+<circle cx="640" cy="294" r="3" fill="#4B5B70"/>
+<text x="650" y="299" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">expires</text>
+<text x="1006" y="299" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">تاريخ الانتهاء</text>
+<circle cx="640" cy="315" r="3" fill="#8A5A12"/>
+<text x="650" y="320" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">verify_code</text>
+<text x="1006" y="320" direction="ltr" text-anchor="end" font-size="12.5" fill="#8A5A12">فريد · ثمانية أحرف</text>
+<circle cx="640" cy="336" r="3" fill="#4B5B70"/>
+<text x="650" y="341" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">suspended</text>
+<text x="1006" y="341" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">boolean</text>
+<g filter="url(#shadow)">
+<rect x="30" y="120" width="400" height="350" rx="14" fill="#FFFFFF" stroke="#C9D6E4" stroke-width="1.5"/>
+</g>
+<path d="M44 120 H416 A14 14 0 0 1 430 134 V168 H30 V134 A14 14 0 0 1 44 120 Z" fill="#2F855A"/>
+<text x="416" y="151" direction="rtl" text-anchor="start" font-size="20" font-weight="700" fill="#FFFFFF">الأسئلة الشائعة <tspan font-family="'Consolas','Courier New',monospace" font-size="14" font-weight="400" fill="#D9E2EC">faq</tspan></text>
+<circle cx="50" cy="189" r="3" fill="#1B7F3B"/>
+<text x="60" y="194" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">id</text>
+<text x="416" y="194" direction="ltr" text-anchor="end" font-size="12.5" fill="#1B7F3B">PK</text>
+<circle cx="50" cy="210" r="3" fill="#4B5B70"/>
+<text x="60" y="215" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">keywords</text>
+<text x="416" y="215" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">text[]</text>
+<circle cx="50" cy="231" r="3" fill="#4B5B70"/>
+<text x="60" y="236" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">question</text>
+<circle cx="50" cy="252" r="3" fill="#4B5B70"/>
+<text x="60" y="257" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">answer</text>
+<circle cx="50" cy="273" r="3" fill="#4B5B70"/>
+<text x="60" y="278" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">docs</text>
+<text x="416" y="278" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">text[]</text>
+<circle cx="50" cy="294" r="3" fill="#4B5B70"/>
+<text x="60" y="299" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">source</text>
+<text x="416" y="299" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">مصدر الإجابة</text>
+<g filter="url(#shadow)">
+<rect x="1210" y="520" width="400" height="350" rx="14" fill="#FFFFFF" stroke="#C9D6E4" stroke-width="1.5"/>
+</g>
+<path d="M1224 520 H1596 A14 14 0 0 1 1610 534 V568 H1210 V534 A14 14 0 0 1 1224 520 Z" fill="#1F4E79"/>
+<text x="1596" y="551" direction="rtl" text-anchor="start" font-size="20" font-weight="700" fill="#FFFFFF">المحتوى <tspan font-family="'Consolas','Courier New',monospace" font-size="14" font-weight="400" fill="#D9E2EC">content</tspan></text>
+<circle cx="1230" cy="589" r="3" fill="#1B7F3B"/>
+<text x="1240" y="594" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">id</text>
+<text x="1596" y="594" direction="ltr" text-anchor="end" font-size="12.5" fill="#1B7F3B">PK</text>
+<circle cx="1230" cy="610" r="3" fill="#4B5B70"/>
+<text x="1240" y="615" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">type</text>
+<text x="1596" y="615" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">ستة أقسام</text>
+<circle cx="1230" cy="631" r="3" fill="#4B5B70"/>
+<text x="1240" y="636" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">title</text>
+<circle cx="1230" cy="652" r="3" fill="#4B5B70"/>
+<text x="1240" y="657" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">summary</text>
+<circle cx="1230" cy="673" r="3" fill="#4B5B70"/>
+<text x="1240" y="678" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">body</text>
+<circle cx="1230" cy="694" r="3" fill="#4B5B70"/>
+<text x="1240" y="699" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">committee</text>
+<text x="1596" y="699" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">اللجنة المالكة</text>
+<circle cx="1230" cy="715" r="3" fill="#4B5B70"/>
+<text x="1240" y="720" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">date</text>
+<text x="1596" y="720" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">تاريخ النشر</text>
+<circle cx="1230" cy="736" r="3" fill="#8A5A12"/>
+<text x="1240" y="741" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">expires</text>
+<text x="1596" y="741" direction="ltr" text-anchor="end" font-size="12.5" fill="#8A5A12">اختياري</text>
+<circle cx="1230" cy="757" r="3" fill="#4B5B70"/>
+<text x="1240" y="762" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">status</text>
+<text x="1596" y="762" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">draft | pending | published | archived</text>
+<circle cx="1230" cy="778" r="3" fill="#4B5B70"/>
+<text x="1240" y="783" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">author</text>
+<text x="1596" y="783" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">FK → users.id</text>
+<circle cx="1230" cy="799" r="3" fill="#4B5B70"/>
+<text x="1240" y="804" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">reviewer</text>
+<text x="1596" y="804" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">FK → users.id</text>
+<circle cx="1230" cy="820" r="3" fill="#4B5B70"/>
+<text x="1240" y="825" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">image</text>
+<text x="1596" y="825" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">مسار أو رابط</text>
+<circle cx="1230" cy="841" r="3" fill="#4B5B70"/>
+<text x="1240" y="846" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">extra</text>
+<text x="1596" y="846" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">بيانات إضافية حسب القسم</text>
+<g filter="url(#shadow)">
+<rect x="620" y="520" width="400" height="350" rx="14" fill="#FFFFFF" stroke="#C9D6E4" stroke-width="1.5"/>
+</g>
+<path d="M634 520 H1006 A14 14 0 0 1 1020 534 V568 H620 V534 A14 14 0 0 1 634 520 Z" fill="#1F4E79"/>
+<text x="1006" y="551" direction="rtl" text-anchor="start" font-size="20" font-weight="700" fill="#FFFFFF">الطلبات <tspan font-family="'Consolas','Courier New',monospace" font-size="14" font-weight="400" fill="#D9E2EC">requests</tspan></text>
+<circle cx="640" cy="589" r="3" fill="#1B7F3B"/>
+<text x="650" y="594" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">id</text>
+<text x="1006" y="594" direction="ltr" text-anchor="end" font-size="12.5" fill="#1B7F3B">PK</text>
+<circle cx="640" cy="610" r="3" fill="#4B5B70"/>
+<text x="650" y="615" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">member_id</text>
+<text x="1006" y="615" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">FK → members.id</text>
+<circle cx="640" cy="631" r="3" fill="#4B5B70"/>
+<text x="650" y="636" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">service</text>
+<text x="1006" y="636" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">renew | replace_card | certificate</text>
+<circle cx="640" cy="652" r="3" fill="#4B5B70"/>
+<text x="650" y="657" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">stage</text>
+<text x="1006" y="657" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">received | review | approved | ready</text>
+<circle cx="640" cy="673" r="3" fill="#8A5A12"/>
+<text x="650" y="678" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">missing_docs</text>
+<text x="1006" y="678" direction="ltr" text-anchor="end" font-size="12.5" fill="#8A5A12">نص اختياري</text>
+<circle cx="640" cy="694" r="3" fill="#4B5B70"/>
+<text x="650" y="699" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">note</text>
+<text x="1006" y="699" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">ملاحظة</text>
+<circle cx="640" cy="715" r="3" fill="#4B5B70"/>
+<text x="650" y="720" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">created</text>
+<circle cx="640" cy="736" r="3" fill="#4B5B70"/>
+<text x="650" y="741" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">updated</text>
+<g filter="url(#shadow)">
+<rect x="30" y="520" width="400" height="350" rx="14" fill="#FFFFFF" stroke="#C9D6E4" stroke-width="1.5"/>
+</g>
+<path d="M44 520 H416 A14 14 0 0 1 430 534 V568 H30 V534 A14 14 0 0 1 44 520 Z" fill="#8A5A12"/>
+<text x="416" y="551" direction="rtl" text-anchor="start" font-size="20" font-weight="700" fill="#FFFFFF">سجل محادثات المساعد <tspan font-family="'Consolas','Courier New',monospace" font-size="14" font-weight="400" fill="#D9E2EC">chat_log</tspan></text>
+<circle cx="50" cy="589" r="3" fill="#1B7F3B"/>
+<text x="60" y="594" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">id</text>
+<text x="416" y="594" direction="ltr" text-anchor="end" font-size="12.5" fill="#1B7F3B">PK</text>
+<circle cx="50" cy="610" r="3" fill="#4B5B70"/>
+<text x="60" y="615" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">ts</text>
+<text x="416" y="615" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">ISO timestamp</text>
+<circle cx="50" cy="631" r="3" fill="#8A5A12"/>
+<text x="60" y="636" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">faq_id</text>
+<text x="416" y="636" direction="ltr" text-anchor="end" font-size="12.5" fill="#8A5A12">FK → faq.id (nullable)</text>
+<circle cx="50" cy="652" r="3" fill="#4B5B70"/>
+<text x="60" y="657" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">q</text>
+<text x="416" y="657" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">نص السؤال عند عدم الإجابة</text>
+<g filter="url(#shadow)">
+<rect x="1210" y="920" width="400" height="350" rx="14" fill="#FFFFFF" stroke="#C9D6E4" stroke-width="1.5"/>
+</g>
+<path d="M1224 920 H1596 A14 14 0 0 1 1610 934 V968 H1210 V934 A14 14 0 0 1 1224 920 Z" fill="#8A5A12"/>
+<text x="1596" y="951" direction="rtl" text-anchor="start" font-size="20" font-weight="700" fill="#FFFFFF">سجل العمليات <tspan font-family="'Consolas','Courier New',monospace" font-size="14" font-weight="400" fill="#D9E2EC">audit_log</tspan></text>
+<circle cx="1230" cy="989" r="3" fill="#1B7F3B"/>
+<text x="1240" y="994" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">id</text>
+<text x="1596" y="994" direction="ltr" text-anchor="end" font-size="12.5" fill="#1B7F3B">PK</text>
+<circle cx="1230" cy="1010" r="3" fill="#4B5B70"/>
+<text x="1240" y="1015" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">ts</text>
+<text x="1596" y="1015" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">ISO timestamp</text>
+<circle cx="1230" cy="1031" r="3" fill="#8A5A12"/>
+<text x="1240" y="1036" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">user</text>
+<text x="1596" y="1036" direction="ltr" text-anchor="end" font-size="12.5" fill="#8A5A12">بريد المستخدم (منطقي)</text>
+<circle cx="1230" cy="1052" r="3" fill="#4B5B70"/>
+<text x="1240" y="1057" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">action</text>
+<text x="1596" y="1057" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">اثنا عشر نوعًا</text>
+<circle cx="1230" cy="1073" r="3" fill="#4B5B70"/>
+<text x="1240" y="1078" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">entity</text>
+<text x="1596" y="1078" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">الكيان</text>
+<circle cx="1230" cy="1094" r="3" fill="#4B5B70"/>
+<text x="1240" y="1099" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">entity_id</text>
+<text x="1596" y="1099" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">معرّف الكيان</text>
+<circle cx="1230" cy="1115" r="3" fill="#4B5B70"/>
+<text x="1240" y="1120" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">details</text>
+<text x="1596" y="1120" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">تفاصيل مختصرة</text>
+<g filter="url(#shadow)">
+<rect x="620" y="920" width="400" height="350" rx="14" fill="#FFFFFF" stroke="#C9D6E4" stroke-width="1.5"/>
+</g>
+<path d="M634 920 H1006 A14 14 0 0 1 1020 934 V968 H620 V934 A14 14 0 0 1 634 920 Z" fill="#1F4E79"/>
+<text x="1006" y="951" direction="rtl" text-anchor="start" font-size="20" font-weight="700" fill="#FFFFFF">الشكاوى والمقترحات <tspan font-family="'Consolas','Courier New',monospace" font-size="14" font-weight="400" fill="#D9E2EC">complaints</tspan></text>
+<circle cx="640" cy="989" r="3" fill="#1B7F3B"/>
+<text x="650" y="994" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">id</text>
+<text x="1006" y="994" direction="ltr" text-anchor="end" font-size="12.5" fill="#1B7F3B">PK</text>
+<circle cx="640" cy="1010" r="3" fill="#8A5A12"/>
+<text x="650" y="1015" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">member_id</text>
+<text x="1006" y="1015" direction="ltr" text-anchor="end" font-size="12.5" fill="#8A5A12">FK → members.id (nullable)</text>
+<circle cx="640" cy="1031" r="3" fill="#4B5B70"/>
+<text x="650" y="1036" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">kind</text>
+<text x="1006" y="1036" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">complaint | suggestion</text>
+<circle cx="640" cy="1052" r="3" fill="#4B5B70"/>
+<text x="650" y="1057" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">subject</text>
+<circle cx="640" cy="1073" r="3" fill="#4B5B70"/>
+<text x="650" y="1078" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">message</text>
+<circle cx="640" cy="1094" r="3" fill="#4B5B70"/>
+<text x="650" y="1099" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">status</text>
+<text x="1006" y="1099" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">new | in_progress | closed</text>
+<circle cx="640" cy="1115" r="3" fill="#4B5B70"/>
+<text x="650" y="1120" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">reply</text>
+<text x="1006" y="1120" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">رد الإدارة</text>
+<circle cx="640" cy="1136" r="3" fill="#4B5B70"/>
+<text x="650" y="1141" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">created</text>
+<g filter="url(#shadow)">
+<rect x="30" y="920" width="400" height="350" rx="14" fill="#FFFFFF" stroke="#C9D6E4" stroke-width="1.5"/>
+</g>
+<path d="M44 920 H416 A14 14 0 0 1 430 934 V968 H30 V934 A14 14 0 0 1 44 920 Z" fill="#1F4E79"/>
+<text x="416" y="951" direction="rtl" text-anchor="start" font-size="20" font-weight="700" fill="#FFFFFF">الإشعارات <tspan font-family="'Consolas','Courier New',monospace" font-size="14" font-weight="400" fill="#D9E2EC">notifications</tspan></text>
+<circle cx="50" cy="989" r="3" fill="#1B7F3B"/>
+<text x="60" y="994" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">id</text>
+<text x="416" y="994" direction="ltr" text-anchor="end" font-size="12.5" fill="#1B7F3B">PK</text>
+<circle cx="50" cy="1010" r="3" fill="#4B5B70"/>
+<text x="60" y="1015" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">title</text>
+<circle cx="50" cy="1031" r="3" fill="#4B5B70"/>
+<text x="60" y="1036" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">body</text>
+<circle cx="50" cy="1052" r="3" fill="#4B5B70"/>
+<text x="60" y="1057" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">audience</text>
+<text x="416" y="1057" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">الكل أو رقم العضو</text>
+<circle cx="50" cy="1073" r="3" fill="#4B5B70"/>
+<text x="60" y="1078" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">publish_at</text>
+<text x="416" y="1078" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">تاريخ الظهور</text>
+<circle cx="50" cy="1094" r="3" fill="#8A5A12"/>
+<text x="60" y="1099" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">expires</text>
+<text x="416" y="1099" direction="ltr" text-anchor="end" font-size="12.5" fill="#8A5A12">اختياري</text>
+<circle cx="50" cy="1115" r="3" fill="#4B5B70"/>
+<text x="60" y="1120" direction="ltr" text-anchor="start" font-family="'Consolas','Courier New',monospace" font-size="14.5" fill="#0B2545">created_by</text>
+<text x="416" y="1120" direction="ltr" text-anchor="end" font-size="12.5" fill="#4B5B70">FK → users.id</text>
+<text x="1660" y="1318" direction="rtl" text-anchor="start" font-size="14" fill="#4B5B70">المصدر: js/db.js · data/*.json · js/pages/*.js — الإصدار 1.0 (2026-12-26) · يشمل التصدير الاحتياطي الجداول التسعة كلها بما فيها audit_log و chat_log</text>
+</svg>

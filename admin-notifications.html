@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>إدارة الإشعارات | ختم</title>
+  <meta name="description" content="إدارة إشعارات الأعضاء: إضافة إشعار للكل أو لعضو محدد بموعد نشر وتاريخ انتهاء صلاحية.">
+  <meta name="theme-color" content="#0B2545">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/192.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="admin" hidden>
+  <main id="main" class="admin-wrap" tabindex="-1">
+    <div class="page-head">
+      <div>
+        <h1>إدارة الإشعارات</h1>
+        <p>أضف إشعارات للأعضاء: للجميع أو لعضو محدد، مع تاريخ بداية النشر وتاريخ انتهاء الصلاحية. يظهر الإشعار للعضو فقط عندما يكون «ساريًا» حسب تاريخ اليوم.</p>
+      </div>
+    </div>
+
+    <div id="notif-alert" hidden></div>
+
+    <section class="card form-panel" aria-labelledby="add-title">
+      <div class="panel__head">
+        <h2 id="add-title">إضافة إشعار جديد</h2>
+      </div>
+      <div id="form-errors" class="alert bad" role="alert" hidden></div>
+      <form id="notif-form" novalidate>
+        <div class="form-grid">
+          <div class="field span-2" id="fw-title">
+            <label for="n-title">عنوان الإشعار</label>
+            <input id="n-title" name="title" type="text" maxlength="100" required autocomplete="off" placeholder="مثال: مواعيد العمل خلال شهر يناير">
+            <p class="error" data-err="title" role="alert"></p>
+          </div>
+          <div class="field span-2" id="fw-body">
+            <label for="n-body">نص الإشعار</label>
+            <textarea id="n-body" name="body" rows="3" maxlength="500" required placeholder="اكتب نص الإشعار بوضوح (بدون بيانات شخصية)…"></textarea>
+            <p class="error" data-err="body" role="alert"></p>
+          </div>
+          <div class="field" id="fw-audience">
+            <label for="n-audience">الجمهور</label>
+            <select id="n-audience" name="audience"></select>
+            <p class="hint">«الكل» يظهر لكل الأعضاء المسجلين، أو اختر عضوًا محددًا ليظهر له وحده.</p>
+            <p class="error" data-err="audience" role="alert"></p>
+          </div>
+          <div class="field" id="fw-publish">
+            <label for="n-publish">تاريخ بداية النشر</label>
+            <input id="n-publish" name="publish_at" type="date" required>
+            <p class="hint">تاريخ مستقبلي يعني أن الإشعار «مجدول» ولن يظهر قبل هذا التاريخ.</p>
+            <p class="error" data-err="publish_at" role="alert"></p>
+          </div>
+          <div class="field" id="fw-expires">
+            <label for="n-expires">تاريخ انتهاء الصلاحية (اختياري)</label>
+            <input id="n-expires" name="expires" type="date">
+            <p class="hint">بعد هذا التاريخ يصبح الإشعار «منتهيًا» ويختفي تلقائيًا من حسابات الأعضاء.</p>
+            <p class="error" data-err="expires" role="alert"></p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" id="btn-add" type="submit">إضافة الإشعار</button>
+          <button class="btn btn-ghost" id="btn-reset-form" type="button">تفريغ الحقول</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="list-title">
+      <div class="panel__head">
+        <h2 id="list-title">الإشعارات المسجلة</h2>
+        <a class="link-btn" href="member.html" target="_blank" rel="noopener">معاينة بوابة العضو</a>
+      </div>
+
+      <div class="chips-row" id="state-chips" aria-live="polite"></div>
+
+      <div class="toolbar-inline" role="search">
+        <div class="field search-box">
+          <label class="visually-hidden" for="search">البحث في الإشعارات</label>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.2 16.2"/></svg>
+          <input id="search" type="search" placeholder="ابحث بالعنوان أو النص…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-state">الحالة</label>
+          <select id="filter-state">
+            <option value="">كل الحالات</option>
+            <option value="ساري">ساري</option>
+            <option value="مجدول">مجدول</option>
+            <option value="منتهي">منتهي</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <caption class="visually-hidden">قائمة الإشعارات وحالتها</caption>
+          <thead>
+            <tr>
+              <th scope="col">الإشعار</th>
+              <th scope="col">الجمهور</th>
+              <th scope="col">بداية النشر</th>
+              <th scope="col">الانتهاء</th>
+              <th scope="col">الحالة</th>
+              <th scope="col">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="table-foot" id="table-foot" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <dialog id="confirm" class="modal">
+    <form method="dialog">
+      <div class="modal__head"><h2>تأكيد الإجراء</h2></div>
+      <div class="modal__body"><p></p></div>
+      <div class="modal__foot">
+        <button value="yes" class="btn btn-danger">نعم، متابعة</button>
+        <button value="no" class="btn btn-secondary">إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/icons.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/pages/admin-notifications.js"></script>
+</body>
+</html>

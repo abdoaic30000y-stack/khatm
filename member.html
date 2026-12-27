@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>كارت العضو | ختم</title>
+  <meta name="description" content="كارت العضو الرقمي في منصة ختم مع رمز QR للتحقق من العضوية والإشعارات والطلبات.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/192.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body hidden>
+  <main id="main" class="app-main" tabindex="-1">
+    <div class="wrap">
+      <div id="member-root" class="loading" role="status">جارٍ تحميل بيانات العضو…</div>
+
+      <div id="member-content" hidden>
+        <div class="member-greeting">
+          <h1 id="greet">أهلًا بك</h1>
+          <p id="greet-sub">كارنيك الرقمي وحالة العضوية</p>
+        </div>
+
+        <div class="member-grid">
+          <!-- الكارت الرقمي -->
+          <section aria-label="الكارت الرقمي">
+            <div class="card-stage">
+              <div class="id-card" id="id-card">
+                <div class="id-card__face id-card__front" aria-hidden="false">
+                  <div class="id-card__top">
+                    <span class="id-card__brand"><span class="brand__mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7 5.4-5.8"/></svg></span> ختم</span>
+                    <span id="card-status"></span>
+                  </div>
+                  <div>
+                    <span class="id-card__kind">كارنيه العضو الرقمي</span>
+                    <p class="id-card__name" id="card-name">—</p>
+                    <p class="id-card__field" id="card-field">—</p>
+                  </div>
+                  <div class="id-card__bottom">
+                    <div class="id-card__meta"><span class="k">رقم العضوية</span><span class="v" id="card-id">—</span></div>
+                    <div class="id-card__meta date"><span class="k">تاريخ الانتهاء</span><span class="v" id="card-expires">—</span></div>
+                    <div class="id-card__meta date"><span class="k">تاريخ الانضمام</span><span class="v" id="card-joined">—</span></div>
+                  </div>
+                </div>
+                <div class="id-card__face id-card__back" aria-hidden="true">
+                  <div class="id-card__qr" id="card-qr"></div>
+                  <strong>امسح الرمز للتحقق من العضوية</strong>
+                  <p class="id-card__code">أو أدخل الكود: <code id="card-code">—</code></p>
+                </div>
+              </div>
+            </div>
+            <div class="card-controls">
+              <button class="btn btn-secondary" id="flip-btn" type="button" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13a3 3 0 0 1 3 3v1M20 16H7a3 3 0 0 1-3-3v-1"/><path d="M7 5L4 8l3 3M17 19l3-3-3-3"/></svg>
+                <span id="flip-label">إظهار رمز QR</span>
+              </button>
+              <button class="btn btn-ghost" id="copy-link" type="button">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                نسخ رابط التحقق
+              </button>
+              <a class="btn btn-ghost" id="open-verify" href="verify.html" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 2.8v5.7c0 4.3-3 7.4-7.5 8.7-4.5-1.3-7.5-4.4-7.5-8.7V5.8L12 3z"/><path d="M8.6 12l2.3 2.3 4.5-4.7"/></svg>
+                فتح صفحة التحقق
+              </a>
+            </div>
+            <p class="card-hint" id="card-hint">اضغط «إظهار رمز QR» لقلب الكارت وعرض رمز التحقق.</p>
+            <p class="card-hint status-msg" id="copy-msg" role="status" aria-live="polite"></p>
+          </section>
+
+          <!-- الإشعارات والطلبات -->
+          <div>
+            <div id="member-alert" hidden></div>
+
+            <section class="panel" id="notifications" aria-labelledby="notif-title">
+              <div class="panel__head">
+                <h2 id="notif-title">الإشعارات <span class="badge info" id="unread-badge" hidden></span></h2>
+                <button class="btn btn-sm btn-secondary" id="mark-read" type="button" hidden>تحديد الكل كمقروء</button>
+              </div>
+              <div class="notices" id="notices"></div>
+            </section>
+
+            <section class="panel" id="my-requests" aria-labelledby="req-title">
+              <div class="panel__head">
+                <h2 id="req-title">طلباتي</h2>
+                <a class="link-btn" href="requests.html">كل الطلبات وتقديم طلب جديد</a>
+              </div>
+              <div id="requests-preview"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div id="member-empty" hidden>
+        <div class="empty-state">
+          <strong>حسابك غير مرتبط برقم عضوية</strong>
+          <p>يمكنك متابعة الإشعارات العامة، ولعرض الكارت الرقمي وتقديم الطلبات يلزم ربط حسابك برقم عضوية صحيح من النقابة.</p>
+          <p><a class="btn" href="requests.html">الانتقال إلى الطلبات</a> <a class="btn btn-secondary" href="contact.html">تواصل معنا</a></p>
+        </div>
+        <section class="panel mt-3" id="notifications-generic" aria-labelledby="notif-title-2">
+          <div class="panel__head"><h2 id="notif-title-2">الإشعارات</h2></div>
+          <div class="notices" id="notices-generic"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/member.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/pages/member.js"></script>
+</body>
+</html>

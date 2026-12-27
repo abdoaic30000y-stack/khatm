@@ -1,0 +1,18 @@
+# ملفات النظام والمحررات
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+
+# أدوات وبيئات تطوير محلية
+node_modules/
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+
+# خرج الاختبارات المؤقت (النتائج المعتمدة tests/results.json وtests/cross-browser-results.json تبقى ضمن التسليم)
+tests/.tmp/
+tests/artifacts/

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>تسجيل الدخول | ختم</title>
+  <meta name="description" content="تسجيل الدخول إلى منصة ختم لنقابة المهندسين بالبحيرة">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/192.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <main id="main" tabindex="-1">
+    <section class="auth-page">
+      <div class="wrap">
+        <div class="auth-grid">
+          <div class="card auth-card">
+            <div class="auth-card__head">
+              <a class="brand" href="index.html" aria-label="ختم — الصفحة الرئيسية">
+                <span class="brand__mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7 5.4-5.8"/></svg></span>
+                <span class="brand__text"><span class="brand__name">ختم</span><span class="brand__sub">نقابة المهندسين بالبحيرة — نموذج تجريبي</span></span>
+              </a>
+              <h1>تسجيل الدخول</h1>
+              <p>ادخل إلى حسابك للوصول إلى كارت العضو أو لوحة التحكم.</p>
+            </div>
+
+            <div id="login-notice" hidden></div>
+
+            <form id="login-form" novalidate>
+              <div class="field">
+                <label for="email">البريد الإلكتروني</label>
+                <input id="email" name="email" type="email" dir="ltr" autocomplete="username" required placeholder="name@demo.test">
+              </div>
+              <div class="field">
+                <div class="label-row">
+                  <label for="password">كلمة المرور</label>
+                  <button class="link-btn" id="toggle-pass" type="button" aria-pressed="false" aria-controls="password">إظهار كلمة المرور</button>
+                </div>
+                <input id="password" name="password" type="password" dir="ltr" autocomplete="current-password" required placeholder="••••••••">
+              </div>
+              <p class="field-error" id="login-error" role="alert" hidden></p>
+              <button class="btn btn-block btn-lg" id="login-submit" type="submit">دخول</button>
+            </form>
+
+            <div class="auth-foot">
+              <p>ليس لديك حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
+              <p><a href="index.html">العودة إلى الصفحة الرئيسية</a></p>
+            </div>
+          </div>
+
+          <aside class="auth-side" aria-label="حسابات تجريبية">
+            <div class="card">
+              <h2>حسابات تجريبية جاهزة</h2>
+              <p class="muted small">اضغط «استخدم» لملء البيانات تلقائيًا. جميع الحسابات وكلمات المرور تجريبية وبياناتها وهمية.</p>
+              <div class="demo-accounts">
+                <div class="demo-account">
+                  <div class="demo-account__info"><strong>مدير النظام</strong><code>admin@demo.test</code> · <code class="pass">Admin@2026</code></div>
+                  <button class="btn btn-sm btn-secondary use-demo" type="button" data-email="admin@demo.test" data-pass="Admin@2026">استخدم</button>
+                </div>
+                <div class="demo-account">
+                  <div class="demo-account__info"><strong>محرر — المدني والتحول الرقمي</strong><code>editor@demo.test</code> · <code class="pass">Editor@2026</code></div>
+                  <button class="btn btn-sm btn-secondary use-demo" type="button" data-email="editor@demo.test" data-pass="Editor@2026">استخدم</button>
+                </div>
+                <div class="demo-account">
+                  <div class="demo-account__info"><strong>محرر — الكهرباء والطاقة</strong><code>editor2@demo.test</code> · <code class="pass">Editor2@2026</code></div>
+                  <button class="btn btn-sm btn-secondary use-demo" type="button" data-email="editor2@demo.test" data-pass="Editor2@2026">استخدم</button>
+                </div>
+                <div class="demo-account">
+                  <div class="demo-account__info"><strong>عضو — عضوية سارية</strong><code>member@demo.test</code> · <code class="pass">Member@2026</code></div>
+                  <button class="btn btn-sm btn-secondary use-demo" type="button" data-email="member@demo.test" data-pass="Member@2026">استخدم</button>
+                </div>
+                <div class="demo-account">
+                  <div class="demo-account__info"><strong>عضو — تنتهي قريبًا (M-0006)</strong><code>soon@demo.test</code> · <code class="pass">Soon@2026</code></div>
+                  <button class="btn btn-sm btn-secondary use-demo" type="button" data-email="soon@demo.test" data-pass="Soon@2026">استخدم</button>
+                </div>
+                <div class="demo-account">
+                  <div class="demo-account__info"><strong>عضو — عضوية منتهية (M-0005)</strong><code>expired@demo.test</code> · <code class="pass">Expired@2026</code></div>
+                  <button class="btn btn-sm btn-secondary use-demo" type="button" data-email="expired@demo.test" data-pass="Expired@2026">استخدم</button>
+                </div>
+                <div class="demo-account">
+                  <div class="demo-account__info"><strong>عضو — عضوية موقوفة (M-0010)</strong><code>suspended@demo.test</code> · <code class="pass">Suspended@2026</code></div>
+                  <button class="btn btn-sm btn-secondary use-demo" type="button" data-email="suspended@demo.test" data-pass="Suspended@2026">استخدم</button>
+                </div>
+              </div>
+              <p class="hint small muted">ملاحظة: تسجيل الدخول هنا محاكاة على الواجهة لأغراض العرض، والأمن الحقيقي يتطلب خادمًا.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

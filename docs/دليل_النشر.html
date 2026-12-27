@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'">
+<title>دليل النشر والتثبيت على الهاتف — منصة «ختم»</title>
+<link rel="stylesheet" href="assets/print.css">
+</head>
+<body>
+<h1>دليل النشر والتثبيت على الهاتف — منصة «ختم»</h1>
+<blockquote><p><strong>الحالة الآن:</strong> المشروع يعمل محليًا ومُختبر آليًا، لكنه <strong>لم يُنشر بعد</strong> على GitHub Pages ولا على أي رابط عام، ولم يُثبَّت على هاتف حقيقي. هذا الدليل هو الإجراء الذي ينفذه الفريق بنفسه؛ بعد التنفيذ يُكتب الرابط النهائي هنا وفي الملف الفني والبريد/الفيديو.</p></blockquote>
+<h2>1. تشغيل محلي للتأكد قبل النشر</h2>
+<pre><code># من مجلد المشروع D:\khatm
+python -m http.server 8765 --bind 127.0.0.1
+# ثم افتح في المتصفح
+# http://127.0.0.1:8765/</code></pre>
+<p class="li"><span class="li-mark">•</span> لا تفتح الصفحات بالنقر المزدوج (<code>file://</code>) لأن جلب <code>data/*.json</code> وService Worker يحتاج أصل HTTP/HTTPS.</p>
+<p class="li"><span class="li-mark">•</span> الصفحة الرئيسية: <code>index.html</code>، وبيانات الدخول التجريبية في <code>docs/دليل_التشغيل_المختصر.pdf</code>.</p>
+<p class="li"><span class="li-mark">•</span> كل الروابط في المشروع نسبية (<code>css/...</code> و<code>js/...</code> وليس <code>/css/...</code>) لذلك يعمل الموقع من جذر النطاق أو من مجلد فرعي مثل <code>https://&lt;الحساب&gt;.github.io/khatm/</code>.</p>
+<h2>2. النشر على GitHub Pages</h2>
+<h3>الطريقة أ — النشر التلقائي عبر GitHub Actions (مُعدّ سلفًا)</h3>
+<p>يحتوي المشروع على ملف العمل <code>.github/workflows/pages.yml</code> الذي يرفع محتوى المستودع من الفرع <code>main</code> وينشره على GitHub Pages عند كل دفعة. الخطوات:</p>
+<p class="li"><span class="li-mark">1.</span> أنشئ مستودعًا <strong>عامًا (Public)</strong> على GitHub باسم <code>khatm</code> (أو أي اسم تختاره؛ يتغير مسار الرابط تبعًا له).</p>
+<p class="li"><span class="li-mark">2.</span> ارفع محتوى مجلد المشروع إلى فرع <code>main</code> في المستودع.</p>
+<p class="li"><span class="li-mark">3.</span> من صفحة المستودع: <strong>Settings ← Pages ← Build and deployment ← Source: GitHub Actions</strong>.</p>
+<p class="li"><span class="li-mark">4.</span> من تبويب <strong>Actions</strong> تابع سير العمل «Deploy khatm to GitHub Pages» حتى تظهر علامة النجاح.</p>
+<p class="li"><span class="li-mark">5.</span> الرابط المتوقع: <code>https://&lt;اسم-حسابك&gt;.github.io/khatm/</code> (أو <code>https://&lt;اسم-حسابك&gt;.github.io/</code> إذا سميت المستودع <code>&lt;اسم-حسابك&gt;.github.io</code>).</p>
+<blockquote><p><strong>تنبيه:</strong> GitHub Actions يحتاج تفعيل Pages بوضع Source = GitHub Actions؛ وبدونه قد يفشل النشر. ملف العمل موجود في المستودع المحلي، لكن لم يُدفع إلى GitHub بعد، لذلك لا يوجد رابط نشر فعلي حتى الآن.</p></blockquote>
+<h3>الطريقة ب — النشر اليدوي من الفرع</h3>
+<p>إن لم تُرد Actions: <strong>Settings ← Pages ← Source: Deploy from a branch ← Branch: main / (root) ← Save</strong>. ملف <code>.nojekyll</code> الموجود في جذر المشروع يمنع Jekyll من تجاهل أي ملفات تبدأ بشرطة سفلية، ويُبقى كما هو.</p>
+<h3>رفع المشروع (Git/GitHub Desktop/الواجهة)</h3>
+<p>على جهاز الإعداد لا توجد حزمة <code>git</code> مثبتة، لكن المستودع المحلي أُنشئ برمجيًا (Dulwich) على الفرع <code>main</code> مع التزامات جاهزة في <code>D:\khatm\.git</code>. على جهاز فيه Git:</p>
+<pre><code>cd D:\khatm
+git remote add origin https://github.com/&lt;اسم-حسابك&gt;/khatm.git
+git branch -M main
+git push -u origin main</code></pre>
+<p>إن كان لديك GitHub Desktop: أضف المجلد كمستودع محلي، ثم <strong>Publish repository</strong> مع إلغاء «Keep this code private» (يجب أن يكون عامًا لخطة Pages المجانية). أو أنشئ المستودع فارغًا على GitHub وارفع الملفات من <strong>Add file ← Upload files</strong> مع الحفاظ على المجلدات (بما فيها <code>.github</code> و<code>.nojekyll</code>؛ يمكن استخدام Git من سطر الأوامر لرفع الملفات المخفية بسهولة أكبر).</p>
+<h3>بعد ظهور الرابط</h3>
+<p class="li"><span class="li-mark">1.</span> افتح الرابط من حاسوب ومن هاتف على شبكة مختلفة للتأكد من عمل كل الأصول (لا 404).</p>
+<p class="li"><span class="li-mark">2.</span> افتح <code>verify.html</code> وتأكد من عمل كود <code>ePbyPvYq</code>.</p>
+<p class="li"><span class="li-mark">3.</span> افتح <code>member.html</code> وسجّل الدخول كعضو وامسح رمز QR بكاميرا هاتف آخر؛ يجب أن يفتح رابط التحقق على <strong>نفس النطاق المنشور</strong> لأن رمز QR يُبنى من عنوان الصفحة الحالي.</p>
+<p class="li"><span class="li-mark">4.</span> اكتب الرابط النهائي في: <code>docs/دليل_التشغيل_المختصر.md</code> (خانة الرابط)، البند 2 من الملف الفني، <code>README.md</code>، وسكربت الفيديو إن استُخدم.</p>
+<p class="li"><span class="li-mark">5.</span> أعد تشغيل <code>tests/e2e.mjs</code> مع <code>KHATM_BASE=https://&lt;اسم-حسابك&gt;.github.io/khatm/</code> للتأكد من النسخة المنشورة (بعض الاختبارات الحساسة للوقت قد تحتاج ضبط الانتظار حسب سرعة الشبكة).</p>
+<h2>3. التثبيت على هاتف حقيقي (اختبار T25 المتبقي)</h2>
+<blockquote><p>التطبيق <strong>PWA قابل للتثبيت</strong> وليس ملف APK أو تطبيق متجر. يحتاج HTTPS (توفره GitHub Pages) وزيارة أولى عبر الإنترنت لتخزين الأصول، ثم يعمل دون إنترنت.</p></blockquote>
+<p><strong>Android — Chrome:</strong></p>
+<p class="li"><span class="li-mark">1.</span> افتح رابط الموقع في Chrome (وليس داخل متصفح تطبيق آخر).</p>
+<p class="li"><span class="li-mark">2.</span> انتظر اكتمال التحميل، ثم من قائمة ⋮ اختر <strong>«تثبيت التطبيق» / Install app</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</p>
+<p class="li"><span class="li-mark">3.</span> أكّد الإضافة، ثم افتح الأيقونة من الشاشة الرئيسية: يجب أن يظهر التطبيق بلا شريط عنوان المتصفح (وضع standalone)، ويفتح على صفحة بوابة العضو/الدخول (<code>start_url: member.html</code>).</p>
+<p class="li"><span class="li-mark">4.</span> اختبر العمل دون إنترنت: بعد فتح الصفحات الرئيسية مرة واحدة، شغّل «وضع الطيران»، افتح التطبيق، تنقّل بين الصفحات المخزنة، وأرسل طلبًا تجريبيًا (الكتابة في <code>localStorage</code> تعمل محليًا؛ لا توجد مزامنة سحابية).</p>
+<p><strong>iPhone/iPad — Safari:</strong></p>
+<p class="li"><span class="li-mark">1.</span> افتح الرابط في <strong>Safari</strong>.</p>
+<p class="li"><span class="li-mark">2.</span> اضغط زر المشاركة <strong>Share</strong> ثم <strong>Add to Home Screen / إضافة إلى الشاشة الرئيسية</strong>.</p>
+<p class="li"><span class="li-mark">3.</span> أكّد؛ افتح الأيقونة من الشاشة الرئيسية وتأكد من فتحها بوضع التطبيق وعدم ظهور شريط Safari.</p>
+<p class="li"><span class="li-mark">4.</span> جرّب وضع الطيران كما سبق. (التثبيت من Chrome على iOS غير مدعوم عمومًا.)</p>
+<p><strong>سطح المكتب — Edge/Chrome:</strong> تظهر أيقونة التثبيت في شريط العنوان أو من قائمة المتصفح «تثبيت هذا الموقع كتطبيق».</p>
+<p><strong>سجّل نتيجة الاختبار:</strong> «نجح التثبيت على [نوع الهاتف/النظام/المتصفح] بتاريخ [التاريخ]، وظهر بوضع standalone، وعمل دون إنترنت: نعم/لا» مع لقطة شاشة للشاشة الرئيسية للتطبيق. عندها تُحدَّث T25 من «جزئية» إلى «ناجحة» بدليل حقيقي.</p>
+<h2>4. تحديث الموقع لاحقًا (ذاكرة Service Worker)</h2>
+<p>عند تغيير أي ملف مخزَّن مؤقتًا:</p>
+<p class="li"><span class="li-mark">1.</span> عدّل <code>CACHE</code> في أول <code>sw.js</code> من <code>khatm-v1</code> إلى <code>khatm-v2</code> (ثم <code>v3</code>...) لإجبار المتصفح على تحديث الذاكرة.</p>
+<p class="li"><span class="li-mark">2.</span> أضف أي ملف ثابت جديد إلى مصفوفة <code>ASSETS</code> في <code>sw.js</code> (عددها الحالي 84) وإلا لن يعمل دون إنترنت.</p>
+<p class="li"><span class="li-mark">3.</span> ارفع التعديل؛ سيحذف الـSW القديم ذاكرته عند التنشيط الجديد.</p>
+<p class="li"><span class="li-mark">4.</span> بعد النشر افتح الصفحة مرتين أو أعد التحميل للتأكد من تفعيل النسخة الجديدة، ثم اختبر وضع عدم الاتصال.</p>
+<h2>5. النسخ الاحتياطي</h2>
+<p class="li"><span class="li-mark">•</span> <strong>نسخة الكود:</strong> مستودع GitHub (بعد الرفع) + نسخة على جهاز آخر أو وسيط تخزين؛ احتفظ أيضًا بالملفات الأصلية للكراسة والدليل في مكانين.</p>
+<p class="li"><span class="li-mark">•</span> <strong>نسخة البيانات التجريبية/المحلية:</strong> من حساب المدير ← «التقارير» ← «نسخة احتياطية» ينزّل ملف <code>khatm-backup-YYYY-MM-DD.json</code> بكل الجداول التسعة. هذا الملف يحتوي بيانات التشغيل المحلية ولا يُرفع إلى GitHub إن كان يحتوي بيانات مستقبلية حقيقية.</p>
+<p class="li"><span class="li-mark">•</span> <strong>لا تعتبر</strong> مستودع GitHub بديلًا عن نسخ قاعدة البيانات في الإنتاج.</p>
+<h2>6. بديل سريع: Netlify Drop</h2>
+<p>إن تعذّر GitHub Pages مؤقتًا: افتح <code>https://app.netlify.com/drop</code> واسحب مجلد <code>D:\khatm</code> كاملًا (بدون مجلدات لا لزوم لها مثل <code>.git</code> إن أردت)؛ سيعطيك رابط HTTPS فوريًا يعمل مع PWA. عيوبه: التحديث يتم بإعادة السحب اليدوي، والرابط عشوائي إلا إذا ربطت حسابًا ونطاقًا. بعد التجربة انقل الرابط إلى الوثائق كما في الخطوة 2، ولا تكتب رابطًا لم تستخدمه.</p>
+<h2>7. استكشاف الأخطاء</h2>
+<div class="table-wrap"><table><thead><tr><th>المشكلة</th><th>السبب المحتمل</th><th>الحل</th></tr></thead><tbody><tr><td>الصفحة تعمل لكن لا تظهر بيانات JSON</td><td>فتح عبر <code>file://</code> أو خادم لا يخدم <code>data/</code></td><td>استخدم خادم HTTP وشغّله من جذر المشروع</td></tr><tr><td>404 للأنماط/السكربتات بعد النشر</td><td>مسارات مطلقة أو نشر في مجلد غير متوقع</td><td>تحقق أن الروابط نسبية، وأن المشروع في جذر المستودع/الصفحة الصحيحة</td></tr><tr><td>صفحة 404 من GitHub Pages</td><td>لم يُفعّل Pages أو فشل Actions أو الفرع غير <code>main</code></td><td>راجع Settings ← Pages وتبويب Actions</td></tr><tr><td>«لا توجد صلاحية» بعد الدخول</td><td>تفتح صفحة مدير بحساب عضو/محرر</td><td>استخدم الحساب المناسب أو اخرج ثم ادخل بحساب المدير</td></tr><tr><td>QR يفتح رابطًا خاطئًا</td><td>رمز قديم من نطاق/نسخة سابقة</td><td>افتح الكارت من النطاق المنشور الصحيح ثم امسح الرمز المعروض؛ رمز QR يُبنى من عنوان الصفحة الحالي</td></tr><tr><td>تعديلات لا تظهر بعد النشر</td><td>Service Worker يخدم نسخة قديمة</td><td>بدّل <code>CACHE</code> إلى <code>khatm-v2</code> وأعد التحميل مرتين وامسح بيانات الموقع إن لزم</td></tr><tr><td>فشل «تثبيت التطبيق»</td><td>الموقع ليس HTTPS أو المتصفح ليس Chrome/Safari أو لم تُستوف شروط التثبيت</td><td>انشر على HTTPS وتأكد من فتح الموقع في المتصفح الصحيح وزيارته مرتين</td></tr></tbody></table></div>
+</body>
+</html>

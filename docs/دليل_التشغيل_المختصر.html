@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'">
+<title>دليل التشغيل المختصر — منصة «ختم»</title>
+<link rel="stylesheet" href="assets/print.css">
+</head>
+<body>
+<h1>دليل التشغيل المختصر — منصة «ختم»</h1>
+<p><strong>رابط التشغيل المحلي:</strong> شغّل من مجلد المشروع <code>python -m http.server 8765 --bind 127.0.0.1</code> ثم افتح <code>http://127.0.0.1:8765/</code> (لا تفتح الصفحات عبر <code>file://</code>). <strong>الرابط المنشور:</strong> <code>[يُكتب بعد النشر: https://&lt;اسم-الحساب&gt;.github.io/khatm/]</code> — لم تُنشر النسخة بعد.</p>
+<div class="table-wrap"><table><thead><tr><th>الدور</th><th>البريد</th><th>كلمة المرور</th><th>ملاحظة</th></tr></thead><tbody><tr><td>مدير النظام</td><td><code>admin@demo.test</code></td><td><code>Admin@2026</code></td><td>كل الصلاحيات: المحتوى، الأعضاء، الطلبات، التقارير، النسخ الاحتياطي</td></tr><tr><td>محرر محتوى</td><td><code>editor@demo.test</code></td><td><code>Editor@2026</code></td><td>ينشئ محتوى لجنتي الهندسة المدنية والتحول الرقمي ويرسله للاعتماد فقط</td></tr><tr><td>عضو</td><td><code>member@demo.test</code></td><td><code>Member@2026</code></td><td>العضو M-0001: كارت رقمي وQR وطلبات وإشعارات</td></tr></tbody></table></div>
+<p>حسابات إضافية: <code>editor2@demo.test / Editor2@2026</code> (لجنة الكهرباء)، <code>soon@demo.test / Soon@2026</code> (ينتهي قريبًا)، <code>expired@demo.test / Expired@2026</code> (منتهية)، <code>suspended@demo.test / Suspended@2026</code> (موقوفة). أكواد تحقق جاهزة: <code>ePbyPvYq</code> (سارية)، <code>FPNXn3Yp</code> (تنتهي قريبًا)، <code>tYmwQ78g</code> (منتهية)، <code>6gX7ssEW</code> (موقوفة).</p>
+<h2>سيناريو التجربة في 6 خطوات</h2>
+<p class="li"><span class="li-mark">1.</span> <strong>ادخل كمدير</strong> (<code>admin@demo.test</code>) وافتح «إدارة المحتوى» ← «إضافة عنصر» ← النوع «الأخبار والإعلانات»، واكتب عنوانًا (5 أحرف على الأقل) ونصًا (20 حرفًا على الأقل) وتاريخًا، ثم اضغط «نشر». يجب أن تظهر رسالة نجاح ويُسجَّل الإجراء في سجل العمليات.</p>
+<p class="li"><span class="li-mark">2.</span> <strong>افتح الموقع للزوار</strong> في تبويب آخر: <code>index.html</code> و<code>list.html?type=news</code>؛ يجب أن يظهر الخبر فورًا. صغّر عرض النافذة إلى 360 بكسل للتأكد من عدم وجود تمرير أفقي.</p>
+<p class="li"><span class="li-mark">3.</span> <strong>ادخل كعضو</strong> (<code>member@demo.test</code>) لتفتح صفحة الكارت الرقمي؛ تحقق من الاسم ورقم العضوية M-0001 وتاريخ الانتهاء وشارة «سارية».</p>
+<p class="li"><span class="li-mark">4.</span> <strong>اضغط «إظهار رمز QR»</strong> وامسح الرمز بكاميرا هاتف آخر، أو افتح <code>verify.html?c=ePbyPvYq</code>؛ يجب أن تظهر صفحة التحقق الاسم والتخصص والفرع وحالة «العضوية سارية» دون بيانات إضافية.</p>
+<p class="li"><span class="li-mark">5.</span> <strong>قدّم طلب تجديد</strong> من «طلباتي» (<code>requests.html</code>) باختيار الخدمة والضغط على تقديم الطلب؛ سيظهر برقم جديد في مرحلة «تم الاستلام» مع شريط المراحل وإشعار استلام.</p>
+<p class="li"><span class="li-mark">6.</span> <strong>غيّر مرحلة الطلب من حساب المدير:</strong> افتح «الطلبات» (<code>admin-requests.html</code>)، غيّر مرحلة الطلب إلى «قيد المراجعة» وأضف ملاحظة/أوراقًا ناقصة إن رغبت؛ ثم ارجع لحساب العضو وتأكد من ظهور المرحلة الجديدة والإشعار التلقائي. جرّب «المساعد الذكي» بسؤال «إزاي أجدد العضوية؟».</p>
+<p><strong>تنبيهات:</strong> البيانات تجريبية بالكامل وتُحفظ في متصفح جهازك فقط؛ الدخول والصلاحيات محاكاة واجهة وليست أمانًا إنتاجيًا. «النسخ الاحتياطي/الاسترجاع/إعادة التهيئة» في صفحة التقارير بحساب المدير. غير منفذ حاليًا: رفع الملفات، الربط بنموذج لغوي، الخادم والمصادقة الحقيقية، استعادة كلمة المرور بالبريد.</p>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>الشكاوى والمقترحات | ختم</title>
+  <meta name="description" content="إدارة الشكاوى والمقترحات: مراجعة النص وتحديث الحالة والرد وإشعار صاحب الشكوى.">
+  <meta name="theme-color" content="#0B2545">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/192.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="admin" hidden>
+  <main id="main" class="admin-wrap" tabindex="-1">
+    <div class="page-head">
+      <div>
+        <h1>الشكاوى والمقترحات</h1>
+        <p>راجع الشكاوى والمقترحات الواردة، وحدّث حالتها واكتب الرد. الرد يظهر لصاحب الشكوى في «تابع شكواك» برقم المتابعة، ويصله إشعار إن كانت مرتبطة بعضو.</p>
+      </div>
+    </div>
+
+    <div id="complaints-alert" hidden></div>
+
+    <!-- لوحة فتح العنصر والرد -->
+    <section class="card form-panel form-panel--hidden" id="detail-panel" aria-labelledby="detail-title">
+      <div class="panel__head">
+        <h2 id="detail-title">تفاصيل الشكوى</h2>
+        <button class="link-btn" id="btn-close-detail" type="button">إغلاق</button>
+      </div>
+      <div id="detail-body"></div>
+      <form id="reply-form" novalidate>
+        <div class="form-grid">
+          <div class="field" id="fw-status">
+            <label for="c-status">الحالة</label>
+            <select id="c-status" name="status">
+              <option value="new">جديدة</option>
+              <option value="in_progress">قيد المعالجة</option>
+              <option value="closed">مغلقة</option>
+            </select>
+            <p class="error" data-err="status" role="alert"></p>
+          </div>
+          <div class="field span-2" id="fw-reply">
+            <label for="c-reply">الرد على صاحب الشكوى</label>
+            <textarea id="c-reply" name="reply" rows="4" maxlength="1000" placeholder="اكتب الرد الذي سيظهر لصاحب الشكوى…"></textarea>
+            <p class="hint">لا تكتب بيانات شخصية حساسة في الرد. الرد يظهر في «تابع شكواك» بالرقم فقط دون عرض بيانات مقدّم الطلب.</p>
+            <p class="error" data-err="reply" role="alert"></p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" id="btn-save-reply" type="submit">حفظ الحالة والرد</button>
+          <button class="btn btn-ghost" id="btn-cancel-reply" type="button">إلغاء</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="list-title">
+      <div class="panel__head">
+        <h2 id="list-title">الوارِد</h2>
+        <p class="meta m-0">اضغط «فتح ورد» لعرض نص الرسالة كاملًا وتحديث الحالة والرد.</p>
+      </div>
+
+      <div class="chips-row" id="status-chips" aria-live="polite"></div>
+
+      <div class="toolbar-inline" role="search">
+        <div class="field search-box">
+          <label class="visually-hidden" for="search">البحث في الشكاوى والمقترحات</label>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.2 16.2"/></svg>
+          <input id="search" type="search" placeholder="ابحث بالرقم أو العنوان أو النص أو الرد…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-kind">النوع</label>
+          <select id="filter-kind">
+            <option value="">الكل</option>
+            <option value="complaint">شكوى</option>
+            <option value="suggestion">مقترح</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-status">الحالة</label>
+          <select id="filter-status">
+            <option value="">كل الحالات</option>
+            <option value="new">جديدة</option>
+            <option value="in_progress">قيد المعالجة</option>
+            <option value="closed">مغلقة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <caption class="visually-hidden">قائمة الشكاوى والمقترحات</caption>
+          <thead>
+            <tr>
+              <th scope="col">الرقم</th>
+              <th scope="col">النوع</th>
+              <th scope="col">العنوان</th>
+              <th scope="col">الحالة</th>
+              <th scope="col">التاريخ</th>
+              <th scope="col">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="table-foot" id="table-foot" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/member.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/pages/admin-complaints.js"></script>
+</body>
+</html>

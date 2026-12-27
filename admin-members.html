@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>إدارة الأعضاء | ختم</title>
+  <meta name="description" content="إدارة أعضاء نقابة المهندسين بالبحيرة: إضافة، تجديد، إيقاف، وتوليد رمز تحقق جديد.">
+  <meta name="theme-color" content="#0B2545">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/192.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="admin" hidden>
+  <main id="main" class="admin-wrap" tabindex="-1">
+    <div class="page-head">
+      <div>
+        <h1>إدارة الأعضاء</h1>
+        <p>إضافة الأعضاء وتجديد الاشتراكات وإيقاف العضويات وتوليد رموز تحقق جديدة. حالة العضوية تُحسب تلقائيًا من تاريخ الانتهاء.</p>
+      </div>
+      <div class="page-head__actions">
+        <button class="btn" id="btn-new" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          عضو جديد
+        </button>
+      </div>
+    </div>
+
+    <div id="members-alert" hidden></div>
+
+    <!-- نموذج إضافة عضو -->
+    <section class="card form-panel form-panel--hidden" id="member-form-panel" aria-labelledby="member-form-title">
+      <div class="panel__head">
+        <h2 id="member-form-title">إضافة عضو جديد</h2>
+        <button class="link-btn" id="btn-cancel" type="button">إلغاء</button>
+      </div>
+      <div id="form-errors" class="alert bad" role="alert" hidden></div>
+      <form id="member-form" novalidate>
+        <div class="form-grid">
+          <div class="field span-2" id="fw-name">
+            <label for="m-name">الاسم الكامل</label>
+            <input id="m-name" name="name" type="text" maxlength="80" required autocomplete="off" placeholder="مثال: م. أحمد محمد علي">
+            <p class="error" data-err="name" role="alert"></p>
+          </div>
+          <div class="field" id="fw-field">
+            <label for="m-field">التخصص</label>
+            <input id="m-field" name="field" type="text" list="fields-list" maxlength="50" required autocomplete="off" placeholder="مثال: هندسة مدنية">
+            <datalist id="fields-list">
+              <option value="هندسة مدنية"></option>
+              <option value="هندسة عمارات"></option>
+              <option value="هندسة كهربائية"></option>
+              <option value="هندسة ميكانيكية"></option>
+              <option value="هندسة حاسبات"></option>
+              <option value="هندسة كيميائية"></option>
+              <option value="هندسة اتصالات وإلكترونيات"></option>
+              <option value="هندسة مساحة"></option>
+              <option value="هندسة بيئية"></option>
+            </datalist>
+            <p class="error" data-err="field" role="alert"></p>
+          </div>
+          <div class="field" id="fw-branch">
+            <label for="m-branch">الفرع</label>
+            <input id="m-branch" name="branch" type="text" list="branches-list" maxlength="50" required autocomplete="off" placeholder="مثال: فرع دمنهور">
+            <datalist id="branches-list">
+              <option value="فرع دمنهور"></option>
+              <option value="فرع كفر الدوار"></option>
+              <option value="فرع رشيد"></option>
+              <option value="فرع إيتاي البارود"></option>
+              <option value="فرع المحمودية"></option>
+              <option value="فرع أبو حمص"></option>
+              <option value="فرع الدلنجات"></option>
+              <option value="فرع حوش عيسى"></option>
+            </datalist>
+            <p class="error" data-err="branch" role="alert"></p>
+          </div>
+          <div class="field" id="fw-joined">
+            <label for="m-joined">تاريخ الانضمام</label>
+            <input id="m-joined" name="joined" type="date" required>
+            <p class="error" data-err="joined" role="alert"></p>
+          </div>
+          <div class="field" id="fw-expires">
+            <label for="m-expires">تاريخ انتهاء العضوية</label>
+            <input id="m-expires" name="expires" type="date" required>
+            <p class="hint">يُولَّد رمز التحقق (8 خانات) تلقائيًا عند الحفظ.</p>
+            <p class="error" data-err="expires" role="alert"></p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" id="btn-save-member" type="submit">حفظ العضو</button>
+          <button class="btn btn-ghost" id="btn-cancel-2" type="button">إلغاء</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="members-list-title">
+      <div class="panel__head">
+        <h2 id="members-list-title">الأعضاء</h2>
+        <p class="meta m-0">حالات العضوية: سارية، تنتهي خلال 30 يومًا، منتهية، موقوفة</p>
+      </div>
+
+      <div class="chips-row" id="status-chips" aria-live="polite"></div>
+
+      <div class="toolbar-inline" role="search">
+        <div class="field search-box">
+          <label class="visually-hidden" for="search">البحث في الأعضاء</label>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.2 16.2"/></svg>
+          <input id="search" type="search" placeholder="ابحث بالاسم أو رقم العضوية أو التخصص أو الفرع…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-status">الحالة</label>
+          <select id="filter-status">
+            <option value="">كل الحالات</option>
+            <option value="active">سارية</option>
+            <option value="soon">تنتهي خلال 30 يومًا</option>
+            <option value="expired">منتهية</option>
+            <option value="suspended">موقوفة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <caption class="visually-hidden">قائمة أعضاء النقابة مع الحالة والإجراءات</caption>
+          <thead>
+            <tr>
+              <th scope="col">العضو</th>
+              <th scope="col">التخصص والفرع</th>
+              <th scope="col">الانضمام</th>
+              <th scope="col">ينتهي في</th>
+              <th scope="col">الحالة</th>
+              <th scope="col">كود التحقق</th>
+              <th scope="col">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="table-foot" id="table-foot" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <dialog id="confirm" class="modal">
+    <form method="dialog">
+      <div class="modal__head"><h2>تأكيد الإجراء</h2></div>
+      <div class="modal__body"><p></p></div>
+      <div class="modal__foot">
+        <button value="yes" class="btn btn-danger">نعم، متابعة</button>
+        <button value="no" class="btn btn-secondary">إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/icons.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/pages/admin-members.js"></script>
+</body>
+</html>

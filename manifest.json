@@ -1,0 +1,26 @@
+{
+  "name": "ختم - نقابة المهندسين بالبحيرة (نموذج أولي)",
+  "short_name": "ختم",
+  "description": "منصة رقمية متكاملة لنقابة المهندسين بالبحيرة: أخبار ومحتوى ولجان وخدمات أعضاء وكارنيه رقمي والتحقق من العضوية.",
+  "id": "./",
+  "start_url": "member.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#F3F6FA",
+  "theme_color": "#0B2545",
+  "categories": ["government", "productivity", "education"],
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "التحقق من العضوية", "short_name": "تحقق", "url": "verify.html", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
+    { "name": "بوابة العضو", "short_name": "عضويتي", "url": "member.html", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
+    { "name": "المساعد الذكي", "short_name": "المساعد", "url": "assistant.html", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] }
+  ]
+}

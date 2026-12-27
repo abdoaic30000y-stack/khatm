@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>إدارة المحتوى | ختم</title>
+  <meta name="description" content="إدارة محتوى منصة ختم: الأخبار واللجان والعروض والوظائف والمكتبة والخدمات التعليمية مع دورة مراجعة واعتماد.">
+  <meta name="theme-color" content="#0B2545">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/192.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="admin" hidden>
+  <main id="main" class="admin-wrap" tabindex="-1">
+    <div class="page-head">
+      <div>
+        <h1>إدارة المحتوى</h1>
+        <p id="page-desc">أضف وعدّل الأخبار واللجان والعروض والوظائف والكتب والخدمات التعليمية. المحتوى المنشور فقط يظهر للزوار.</p>
+      </div>
+      <div class="page-head__actions">
+        <button class="btn" id="btn-new" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          عنصر جديد
+        </button>
+      </div>
+    </div>
+
+    <div id="content-alert" hidden></div>
+
+    <!-- نموذج الإضافة / التعديل -->
+    <section class="card form-panel form-panel--hidden" id="content-form-panel" aria-labelledby="form-title">
+      <div class="panel__head">
+        <h2 id="form-title">إضافة عنصر جديد</h2>
+        <button class="link-btn" id="btn-cancel" type="button">إلغاء والعودة للقائمة</button>
+      </div>
+      <div id="review-note" class="alert warn" role="status" hidden></div>
+      <div id="form-errors" class="alert bad" role="alert" hidden></div>
+
+      <form id="content-form" novalidate>
+        <div class="form-grid">
+          <div class="field" id="fw-type">
+            <label for="f-type">نوع المحتوى</label>
+            <select id="f-type" name="type" required></select>
+            <p class="error" data-err="type" role="alert"></p>
+          </div>
+          <div class="field" id="fw-committee">
+            <label for="f-committee">اللجنة المرتبطة (اختياري)</label>
+            <select id="f-committee" name="committee"></select>
+            <p class="hint">الأخبار المرتبطة بلجنة تظهر أيضًا في صفحة اللجنة. أخبار بلا لجنة تُعد أخبارًا عامة.</p>
+          </div>
+          <div class="field span-2" id="fw-title">
+            <label for="f-title">العنوان</label>
+            <input id="f-title" name="title" type="text" maxlength="140" required autocomplete="off" placeholder="عنوان واضح من 5 أحرف على الأقل">
+            <p class="error" data-err="title" role="alert"></p>
+          </div>
+          <div class="field span-2" id="fw-summary">
+            <label for="f-summary">الملخص (يظهر في البطاقات والقوائم)</label>
+            <textarea id="f-summary" name="summary" rows="2" maxlength="240" placeholder="جملة أو جملتان تلخصان المحتوى"></textarea>
+          </div>
+          <div class="field span-2" id="fw-body">
+            <label for="f-body">النص الكامل</label>
+            <textarea id="f-body" name="body" rows="6" required placeholder="اكتب نص المحتوى (20 حرفًا على الأقل)…"></textarea>
+            <p class="error" data-err="body" role="alert"></p>
+          </div>
+          <div class="field" id="fw-date">
+            <label for="f-date">تاريخ النشر</label>
+            <input id="f-date" name="date" type="date" required>
+            <p class="error" data-err="date" role="alert"></p>
+          </div>
+          <div class="field" id="fw-expires">
+            <label for="f-expires">تاريخ انتهاء الصلاحية (اختياري)</label>
+            <input id="f-expires" name="expires" type="date">
+            <p class="hint">للإعلانات والعروض والوظائف: بعد هذا التاريخ يختفي العنصر من الموقع تلقائيًا.</p>
+            <p class="error" data-err="expires" role="alert"></p>
+          </div>
+          <div class="field span-2" id="fw-image">
+            <label for="f-image">رابط الصورة (اختياري)</label>
+            <input id="f-image" name="image" type="text" dir="ltr" autocomplete="off" placeholder="assets/covers/news.svg">
+            <p class="hint">مسار محلي داخل assets/ أو رابط https صالح. إن تُرك فارغًا تُستخدم صورة افتراضية حسب النوع.</p>
+          </div>
+
+          <!-- الحقول الإضافية حسب النوع (تُبنى ديناميكيًا) -->
+          <div class="extra-fields" id="extra-fields"></div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary btn-intent" data-intent="draft" type="submit">حفظ كمسودة</button>
+          <button class="btn btn-secondary btn-intent" data-intent="review" type="submit">إرسال للمراجعة</button>
+          <button class="btn btn-success btn-intent" data-intent="publish" type="submit" id="btn-publish-direct">نشر مباشر</button>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost" id="btn-cancel-2" type="button">إلغاء</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- جدول المحتوى -->
+    <section class="card" aria-labelledby="list-title">
+      <div class="panel__head">
+        <h2 id="list-title">عناصر المحتوى</h2>
+        <p class="meta m-0" id="scope-note"></p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="تصفية المحتوى حسب الحالة" id="tabs">
+        <button class="tab" role="tab" type="button" data-tab="all" aria-selected="true" id="tab-all">كل العناصر <span class="count-pill" data-count="all">0</span></button>
+        <button class="tab" role="tab" type="button" data-tab="pending" aria-selected="false" id="tab-pending" tabindex="-1">بانتظار الاعتماد <span class="count-pill" data-count="pending">0</span></button>
+        <button class="tab" role="tab" type="button" data-tab="draft" aria-selected="false" id="tab-draft" tabindex="-1">المسودات <span class="count-pill" data-count="draft">0</span></button>
+        <button class="tab" role="tab" type="button" data-tab="published" aria-selected="false" id="tab-published" tabindex="-1">المنشور <span class="count-pill" data-count="published">0</span></button>
+        <button class="tab" role="tab" type="button" data-tab="archived" aria-selected="false" id="tab-archived" tabindex="-1">المؤرشف <span class="count-pill" data-count="archived">0</span></button>
+      </div>
+
+      <div class="toolbar-inline" role="search">
+        <div class="field search-box">
+          <label class="visually-hidden" for="search">البحث في المحتوى</label>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.2 16.2"/></svg>
+          <input id="search" type="search" placeholder="ابحث بالعنوان أو النص أو رقم العنصر…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-type">النوع</label>
+          <select id="filter-type"></select>
+        </div>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <caption class="visually-hidden">قائمة عناصر المحتوى مع الحالة والإجراءات</caption>
+          <thead>
+            <tr>
+              <th scope="col">العنوان</th>
+              <th scope="col">النوع</th>
+              <th scope="col">اللجنة</th>
+              <th scope="col">الحالة</th>
+              <th scope="col">التاريخ</th>
+              <th scope="col">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="table-foot" id="table-foot" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <!-- نافذة تأكيد -->
+  <dialog id="confirm" class="modal">
+    <form method="dialog">
+      <div class="modal__head"><h2>تأكيد الإجراء</h2></div>
+      <div class="modal__body"><p></p></div>
+      <div class="modal__foot">
+        <button value="yes" class="btn btn-danger">نعم، متابعة</button>
+        <button value="no" class="btn btn-secondary">إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- نافذة الإرجاع بملاحظة -->
+  <dialog id="reject-dialog" class="modal">
+    <form method="dialog">
+      <div class="modal__head"><h2>إرجاع العنصر للمراجعة</h2></div>
+      <div class="modal__body">
+        <p class="muted" id="reject-item"></p>
+        <div class="field" id="reject-field">
+          <label for="reject-note">سبب الإرجاع / الملاحظة للمحرر</label>
+          <textarea id="reject-note" rows="3" maxlength="400" placeholder="مثال: أضف مصدر الخبر ووضّح تاريخ الفعالية."></textarea>
+          <p class="error" id="reject-error" role="alert"></p>
+        </div>
+      </div>
+      <div class="modal__foot">
+        <button value="yes" class="btn btn-danger" id="reject-confirm" type="button">إرجاع للمراجعة</button>
+        <button value="no" class="btn btn-secondary" type="submit">إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/icons.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/pages/admin-content.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>لوحة التحكم | ختم</title>
+  <meta name="description" content="لوحة تحكم منصة ختم: مؤشرات وأرقام مباشرة من البيانات وسجل العمليات والنسخ الاحتياطي.">
+  <meta name="theme-color" content="#0B2545">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/192.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="admin" hidden>
+  <main id="main" class="admin-wrap" tabindex="-1">
+    <div class="page-head">
+      <div>
+        <h1>لوحة التحكم</h1>
+        <p>نظرة سريعة على أعضاء النقابة والمحتوى والطلبات والشكاوى — كل الأرقام محسوبة مباشرة من البيانات المخزّنة.</p>
+      </div>
+      <div class="page-head__actions">
+        <span class="meta" id="today-label"></span>
+      </div>
+    </div>
+
+    <div id="dash-alert" hidden></div>
+
+    <section class="kpis kpis--six" aria-label="المؤشرات الرئيسية">
+      <a class="kpi kpi--navy" href="admin-members.html">
+        <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.3c2.9.3 5 2.5 5 5.2"/></svg></span>
+        <span class="kpi__body"><span class="kpi__num" id="kpi-members">…</span><span class="kpi__label">إجمالي الأعضاء</span></span>
+      </a>
+      <a class="kpi kpi--ok" href="admin-members.html?filter=active">
+        <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7 5.4-5.8"/></svg></span>
+        <span class="kpi__body"><span class="kpi__num" id="kpi-active">…</span><span class="kpi__label">عضويات سارية (تشمل القريبة من الانتهاء)</span></span>
+      </a>
+      <a class="kpi kpi--bad" href="admin-members.html?filter=expired">
+        <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.7"/><path d="M12 7.5v5l3 2"/></svg></span>
+        <span class="kpi__body"><span class="kpi__num" id="kpi-expired">…</span><span class="kpi__label">عضويات منتهية</span></span>
+      </a>
+      <a class="kpi kpi--warn" href="admin-requests.html?stage=received">
+        <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.2A2.2 2.2 0 0 1 11.2 3h1.6A2.2 2.2 0 0 1 15 5.2V7M3 12.5h18M10.5 12.5v2h3v-2"/></svg></span>
+        <span class="kpi__body"><span class="kpi__num" id="kpi-newreq">…</span><span class="kpi__label">طلبات جديدة (تم الاستلام)</span></span>
+      </a>
+      <a class="kpi kpi--warn" href="admin-complaints.html" >
+        <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5L10.8 13.2M21.5 2.5l-6.8 19-3.9-8.3-8.3-3.9 19-6.8z"/></svg></span>
+        <span class="kpi__body"><span class="kpi__num" id="kpi-newcomp">…</span><span class="kpi__label">شكاوى ومقترحات جديدة</span></span>
+      </a>
+      <a class="kpi kpi--navy" href="admin-content.html?tab=pending">
+        <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5z"/><path d="M6 19h14M8 7h8"/></svg></span>
+        <span class="kpi__body"><span class="kpi__num" id="kpi-pending">…</span><span class="kpi__label">عناصر بانتظار الاعتماد</span></span>
+      </a>
+    </section>
+
+    <section class="admin-section">
+      <div class="panel__head">
+        <h2>نظرة تحليلية</h2>
+        <p class="meta m-0">المحتوى حسب القسم (جميع الحالات) والطلبات حسب المرحلة</p>
+      </div>
+      <div class="charts">
+        <div class="card chart-card">
+          <h3 class="h-sm">عدد عناصر المحتوى حسب القسم</h3>
+          <div class="chart-box"><canvas id="typeChart" role="img" aria-label="رسم أعمدة: عدد عناصر المحتوى في كل قسم"></canvas></div>
+          <p class="chart-fallback" id="typeFallback" hidden></p>
+        </div>
+        <div class="card chart-card">
+          <h3 class="h-sm">الطلبات حسب المرحلة</h3>
+          <div class="chart-box"><canvas id="stageChart" role="img" aria-label="رسم دائري: توزيع الطلبات على المراحل"></canvas></div>
+          <p class="chart-fallback" id="stageFallback" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section grid grid--2">
+      <div class="panel">
+        <div class="panel__head">
+          <h2>محتاج انتباه</h2>
+          <p class="meta m-0">عناصر تحتاج إجراءً من الإدارة</p>
+        </div>
+        <div class="attention-list" id="attention"></div>
+      </div>
+      <div class="panel">
+        <div class="panel__head">
+          <h2>آخر العمليات</h2>
+          <a class="link-btn" href="admin-audit.html">كل السجل</a>
+        </div>
+        <ul class="recent-log" id="recent-log"></ul>
+      </div>
+    </section>
+
+    <section class="admin-section card" aria-labelledby="backup-title">
+      <div class="panel__head">
+        <div>
+          <h2 id="backup-title">النسخ الاحتياطي والاسترجاع</h2>
+          <p class="meta m-0">تنزيل كل البيانات (بما فيها السجلات) في ملف JSON، أو استرجاع نسخة سابقة، أو إعادة التهيئة للبيانات الأصلية. البيانات محفوظة في متصفحك فقط.</p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn" id="btn-backup" type="button">تنزيل نسخة احتياطية</button>
+        <label class="btn btn-secondary" for="restore-file">استرجاع من ملف</label>
+        <input id="restore-file" class="visually-hidden" type="file" accept="application/json,.json">
+        <span class="spacer"></span>
+        <button class="btn btn-danger" id="btn-reset" type="button">إعادة التهيئة للبيانات الأصلية</button>
+      </div>
+      <div id="backup-msg" class="status-msg" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/vendor/chart.umd.js"></script>
+  <script src="js/pages/admin-dashboard.js"></script>
+</body>
+</html>

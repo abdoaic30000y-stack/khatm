@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" width="1400" height="900" font-family="'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif">
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F4E79"/></marker>
+  <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B7791F"/></marker>
+  <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0B2545" flood-opacity="0.12"/></filter>
+</defs>
+<rect width="1400" height="900" fill="#F5F7FA"/>
+
+<text x="1360" y="52" text-anchor="end" font-size="30" font-weight="700" fill="#0B2545">معمارية منصة ختم — الطبقات وتدفق البيانات</text>
+<text x="1360" y="82" text-anchor="end" font-size="16.5" font-weight="400" fill="#4B5B70">كل الصفحات تتعامل مع طبقة البيانات وحدها، ولذلك يتحول النموذج إلى نظام حقيقي باستبدال طبقة واحدة</text>
+<g filter="url(#sh)"><rect x="40" y="108" width="315" height="86" rx="14" fill="#FFFFFF" stroke="#D5DEE8"/></g>
+<rect x="40" y="108" width="8" height="86" rx="4" fill="#B7791F"/>
+<text x="336" y="141" text-anchor="end" font-size="20" font-weight="700" fill="#0B2545">زائر</text>
+<text x="336" y="169" text-anchor="end" font-size="14.5" font-weight="400" fill="#4B5B70">تصفح · تحقق · مساعد</text>
+<text x="58" y="166" text-anchor="start" font-size="12.5" font-weight="600" fill="#B7791F" font-family="'Consolas','Courier New',monospace" xml:space="preserve">guest</text>
+<g filter="url(#sh)"><rect x="375" y="108" width="315" height="86" rx="14" fill="#FFFFFF" stroke="#D5DEE8"/></g>
+<rect x="375" y="108" width="8" height="86" rx="4" fill="#2B6CB0"/>
+<text x="671" y="141" text-anchor="end" font-size="20" font-weight="700" fill="#0B2545">عضو</text>
+<text x="671" y="169" text-anchor="end" font-size="14.5" font-weight="400" fill="#4B5B70">كارت رقمي · طلبات · إشعارات</text>
+<text x="393" y="166" text-anchor="start" font-size="12.5" font-weight="600" fill="#2B6CB0" font-family="'Consolas','Courier New',monospace" xml:space="preserve">member</text>
+<g filter="url(#sh)"><rect x="710" y="108" width="315" height="86" rx="14" fill="#FFFFFF" stroke="#D5DEE8"/></g>
+<rect x="710" y="108" width="8" height="86" rx="4" fill="#2F855A"/>
+<text x="1006" y="141" text-anchor="end" font-size="20" font-weight="700" fill="#0B2545">محرر محتوى</text>
+<text x="1006" y="169" text-anchor="end" font-size="14.5" font-weight="400" fill="#4B5B70">إنشاء المحتوى وإرساله للاعتماد</text>
+<text x="728" y="166" text-anchor="start" font-size="12.5" font-weight="600" fill="#2F855A" font-family="'Consolas','Courier New',monospace" xml:space="preserve">editor</text>
+<g filter="url(#sh)"><rect x="1045" y="108" width="315" height="86" rx="14" fill="#FFFFFF" stroke="#D5DEE8"/></g>
+<rect x="1045" y="108" width="8" height="86" rx="4" fill="#0B2545"/>
+<text x="1341" y="141" text-anchor="end" font-size="20" font-weight="700" fill="#0B2545">مدير النظام</text>
+<text x="1341" y="169" text-anchor="end" font-size="14.5" font-weight="400" fill="#4B5B70">اعتماد · أعضاء · طلبات · تقارير · نسخ</text>
+<text x="1063" y="166" text-anchor="start" font-size="12.5" font-weight="600" fill="#0B2545" font-family="'Consolas','Courier New',monospace" xml:space="preserve">admin</text>
+<path d="M700 198 V 226" stroke="#1F4E79" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="40" y="232" width="1320" height="176" rx="18" fill="#FFFFFF" stroke="#C9D6E4"/></g>
+<path d="M54 232 H1346 A14 14 0 0 1 1360 246 V276 H40 V246 A14 14 0 0 1 54 232 Z" fill="#0B2545"/>
+<text x="1340" y="261" text-anchor="end" font-size="19" font-weight="700" fill="#FFFFFF">الطبقة 1 — الواجهة: صفحات ثابتة وتنسيق وسياسة أمان صارمة</text>
+<rect x="1010" y="292" width="325" height="98" rx="10" fill="#F0F5FA" stroke="#D5DEE8"/>
+<text x="1320" y="316" text-anchor="end" font-size="16" font-weight="700" fill="#0B2545">الموقع العام (8 صفحات)</text>
+<text x="1320" y="340" text-anchor="end" font-size="13.5" font-weight="400" fill="#334E68" font-family="'Consolas','Courier New',monospace" xml:space="preserve">index · list · item · contact</text>
+<text x="1320" y="362" text-anchor="end" font-size="13.5" font-weight="400" fill="#334E68" font-family="'Consolas','Courier New',monospace" xml:space="preserve">verify · assistant · login · register</text>
+<rect x="668" y="292" width="325" height="98" rx="10" fill="#EAF3FA" stroke="#C9DDF0"/>
+<text x="978" y="316" text-anchor="end" font-size="16" font-weight="700" fill="#0B2545">بوابة العضو (صفحتان)</text>
+<text x="978" y="340" text-anchor="end" font-size="14.5" font-weight="400" fill="#334E68">الكارت الرقمي · الطلبات · الإشعارات</text>
+<text x="978" y="362" text-anchor="end" font-size="13.5" font-weight="400" fill="#334E68" font-family="'Consolas','Courier New',monospace" xml:space="preserve">member.html · requests.html</text>
+<rect x="326" y="292" width="325" height="98" rx="10" fill="#EDF7F1" stroke="#CBE6D6"/>
+<text x="636" y="314" text-anchor="end" font-size="16" font-weight="700" fill="#0B2545">لوحة التحكم (8 صفحات)</text>
+<text x="636" y="334" text-anchor="end" font-size="12.2" font-weight="400" fill="#334E68" font-family="'Consolas','Courier New',monospace" xml:space="preserve">admin.html · admin-content</text>
+<text x="636" y="352" text-anchor="end" font-size="12.2" font-weight="400" fill="#334E68" font-family="'Consolas','Courier New',monospace" xml:space="preserve">admin-members · admin-requests · complaints</text>
+<text x="636" y="370" text-anchor="end" font-size="12.2" font-weight="400" fill="#334E68" font-family="'Consolas','Courier New',monospace" xml:space="preserve">notifications · audit · reports</text>
+<rect x="48" y="292" width="260" height="98" rx="10" fill="#FFF8E7" stroke="#F0D9A6"/>
+<text x="298" y="316" text-anchor="end" font-size="16" font-weight="700" fill="#5F4B1F">أصول مشتركة</text>
+<text x="298" y="340" text-anchor="end" font-size="14.5" font-weight="400" fill="#5F4B1F">ملفات التنسيق والخط والأيقونات</text>
+<text x="298" y="362" text-anchor="end" font-size="11.2" font-weight="400" fill="#5F4B1F" font-family="'Consolas','Courier New',monospace" xml:space="preserve">css · fonts · icons · manifest · sw</text>
+<path d="M700 412 V 440" stroke="#1F4E79" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="40" y="446" width="1320" height="178" rx="18" fill="#FFFFFF" stroke="#C9D6E4"/></g>
+<path d="M54 446 H1346 A14 14 0 0 1 1360 460 V490 H40 V460 A14 14 0 0 1 54 446 Z" fill="#1F4E79"/>
+<text x="1340" y="475" text-anchor="end" font-size="19" font-weight="700" fill="#FFFFFF">الطبقة 2 — المنطق: وحدات مستقلة بدون إطار عمل أو خطوة بناء</text>
+<rect x="1050" y="504" width="296" height="102" rx="10" fill="#F0F5FA" stroke="#D5DEE8"/>
+<text x="1330" y="528" text-anchor="end" font-size="16" font-weight="700" fill="#0B2545">وحدات مشتركة</text>
+<text x="1330" y="551" text-anchor="end" font-size="13.5" font-weight="600" fill="#1F4E79" font-family="'Consolas','Courier New',monospace" xml:space="preserve">Layout · Auth · Util</text>
+<text x="1330" y="575" text-anchor="end" font-size="14.5" font-weight="400" fill="#334E68">الهيكل والقوائم والتنقل</text>
+<text x="1330" y="597" text-anchor="end" font-size="14.5" font-weight="400" fill="#334E68">الدخول والأدوار والحراسة</text>
+<rect x="760" y="504" width="276" height="102" rx="10" fill="#EAF3FA" stroke="#C9DDF0"/>
+<text x="1020" y="528" text-anchor="end" font-size="16" font-weight="700" fill="#0B2545">منطق الأعمال</text>
+<text x="1020" y="551" text-anchor="end" font-size="13.5" font-weight="600" fill="#1F4E79" font-family="'Consolas','Courier New',monospace" xml:space="preserve">Content · Member · Admin</text>
+<text x="1020" y="575" text-anchor="end" font-size="14.5" font-weight="400" fill="#334E68">المحتوى والأعضاء والطلبات</text>
+<text x="1020" y="597" text-anchor="end" font-size="14.5" font-weight="400" fill="#334E68">الإدارة والنسخ الاحتياطي</text>
+<rect x="470" y="504" width="276" height="102" rx="10" fill="#EDF7F1" stroke="#CBE6D6"/>
+<text x="730" y="528" text-anchor="end" font-size="16" font-weight="700" fill="#0B2545">مساعد بحث محلي</text>
+<text x="730" y="551" text-anchor="end" font-size="13.5" font-weight="600" fill="#1B7F3B" font-family="'Consolas','Courier New',monospace" xml:space="preserve">Assistant · faq.json</text>
+<text x="730" y="575" text-anchor="end" font-size="14.5" font-weight="400" fill="#334E68">تطبيع ومرادفات وتنقيط</text>
+<text x="730" y="597" text-anchor="end" font-size="14.5" font-weight="400" fill="#334E68">إجابات من قاعدة المعرفة فقط</text>
+<rect x="48" y="504" width="408" height="102" rx="10" fill="#FFF8E7" stroke="#F0D9A6"/>
+<text x="440" y="528" text-anchor="end" font-size="16" font-weight="700" fill="#5F4B1F">مكتبات خارجية مضمّنة محليًا</text>
+<text x="440" y="551" text-anchor="end" font-size="13.2" font-weight="600" fill="#8A5A12" font-family="'Consolas','Courier New',monospace" xml:space="preserve">qrcode-generator (MIT) · Chart.js 4.4.1 (MIT)</text>
+<text x="440" y="575" text-anchor="end" font-size="14.5" font-weight="400" fill="#5F4B1F">توليد رمز QR محليًا داخل المتصفح</text>
+<text x="440" y="597" text-anchor="end" font-size="14.5" font-weight="400" fill="#5F4B1F">لا اتصال بخدمة خارجية ولا مفاتيح سرية</text>
+<path d="M700 628 V 646" stroke="#1F4E79" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="260" y="652" width="880" height="62" rx="14" fill="#0B2545" stroke="#0B2545"/></g>
+<text x="1124" y="678" text-anchor="end" font-size="18" font-weight="700" fill="#FFC857">الطبقة 3 — البيانات: DB بوابة وحيدة</text>
+<text x="276" y="701" text-anchor="start" font-size="13.5" font-weight="400" fill="#D9E2EC" font-family="'Consolas','Courier New',monospace" xml:space="preserve">all · get · where · add · update · remove · nextSeq · log · exportAll · importAll · reset</text>
+<text x="1124" y="701" text-anchor="end" font-size="13.5" font-weight="400" fill="#D9E2EC">كل القراءة والكتابة تمر من هنا</text>
+<g filter="url(#sh)"><rect x="40" y="748" width="640" height="128" rx="16" fill="#FFFFFF" stroke="#C9D6E4"/></g>
+<path d="M54 748 H666 A14 14 0 0 1 680 762 V784 H40 V762 A14 14 0 0 1 54 748 Z" fill="#2B6CB0"/>
+<text x="660" y="773" text-anchor="end" font-size="17" font-weight="700" fill="#FFFFFF">التخزين الحالي (النموذج الأولي)</text>
+<text x="660" y="807" text-anchor="end" font-size="13.2" font-weight="400" fill="#0B2545" font-family="'Consolas','Courier New',monospace" xml:space="preserve">localStorage: khatm:members · users · content · requests</text>
+<text x="660" y="828" text-anchor="end" font-size="13.2" font-weight="400" fill="#0B2545" font-family="'Consolas','Courier New',monospace" xml:space="preserve">complaints · notifications · faq + audit_log · chat_log</text>
+<text x="660" y="854" text-anchor="end" font-size="14.5" font-weight="400" fill="#334E68">البيانات الأصلية في ملفات JSON + ذاكرة عامل الخدمة للأصول الثابتة</text>
+<g filter="url(#sh)"><rect x="720" y="748" width="640" height="128" rx="16" fill="#FFFFFF" stroke="#C9D6E4" stroke-dasharray="8 6"/></g>
+<path d="M734 748 H1346 A14 14 0 0 1 1360 762 V784 H720 V762 A14 14 0 0 1 734 748 Z" fill="#B7791F"/>
+<text x="1340" y="773" text-anchor="end" font-size="17" font-weight="700" fill="#FFFFFF">التخزين المقترح للإنتاج (خلف نفس البوابة)</text>
+<text x="1340" y="807" text-anchor="end" font-size="13.2" font-weight="600" fill="#0B2545" font-family="'Consolas','Courier New',monospace" xml:space="preserve">REST API · PostgreSQL · Argon2id · HttpOnly · HTTPS</text>
+<text x="1340" y="830" text-anchor="end" font-size="14.5" font-weight="400" fill="#334E68">نفس الجداول والدوال تقريبًا؛ تُستبدل طبقة البيانات فقط</text>
+<text x="1340" y="854" text-anchor="end" font-size="14.5" font-weight="400" fill="#334E68">نسخ احتياطي يومي + تخزين خارجي + تدقيق على الخادم</text>
+<path d="M1340 748 V 720 H 1146" stroke="#B7791F" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-end="url(#ar2)"/>
+<text x="1340" y="738" text-anchor="end" font-size="12.5" font-weight="600" fill="#8A5A12">مسار الترقية المقترح</text>
+</svg>

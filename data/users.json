@@ -1,0 +1,77 @@
+[
+  {
+    "id": "U-ADMIN",
+    "email": "admin@demo.test",
+    "salt": "8f6c9debb36d3fa1",
+    "pass_hash": "b095165214d151b72fb7e153a983885f7f7b5cc9c13288985393b69738c57ccb",
+    "role": "admin",
+    "member_id": null,
+    "committees": [],
+    "created": "2026-12-20"
+  },
+  {
+    "id": "U-EDITOR",
+    "email": "editor@demo.test",
+    "salt": "ec832fa75ad551b0",
+    "pass_hash": "24da182dfa297eac3fc49f25d6cd7150997720e500a9db803c291211fba90ad3",
+    "role": "editor",
+    "member_id": null,
+    "committees": [
+      "لجنة الهندسة المدنية",
+      "لجنة التحول الرقمي"
+    ],
+    "created": "2026-12-20"
+  },
+  {
+    "id": "U-EDITOR2",
+    "email": "editor2@demo.test",
+    "salt": "1dc443d8dd1477f1",
+    "pass_hash": "59ecf69ab82214824a60475271a31343d0cfb144b9ae6007c6a90e6140103823",
+    "role": "editor",
+    "member_id": null,
+    "committees": [
+      "لجنة الكهرباء والطاقة"
+    ],
+    "created": "2026-12-20"
+  },
+  {
+    "id": "U-MEMBER",
+    "email": "member@demo.test",
+    "salt": "b27ca92ebd23a49d",
+    "pass_hash": "c1f925f58e9f67f5f14042a6dcc88badb132ce405e98f4540217f81658233330",
+    "role": "member",
+    "member_id": "M-0001",
+    "committees": [],
+    "created": "2026-12-20"
+  },
+  {
+    "id": "U-SOON",
+    "email": "soon@demo.test",
+    "salt": "29cf7d2419b73173",
+    "pass_hash": "0ed81da7c3b444857a57db508ccc72bbdb41b67ac0ed3c1b5d53f43116229586",
+    "role": "member",
+    "member_id": "M-0006",
+    "committees": [],
+    "created": "2026-12-21"
+  },
+  {
+    "id": "U-EXPIRED",
+    "email": "expired@demo.test",
+    "salt": "6b6a43e1e2d991c6",
+    "pass_hash": "1338f7a149e5b53225e7f6ecd4515b5b5f4328405673946a4cff6689d90a8ae5",
+    "role": "member",
+    "member_id": "M-0005",
+    "committees": [],
+    "created": "2026-12-21"
+  },
+  {
+    "id": "U-SUSPENDED",
+    "email": "suspended@demo.test",
+    "salt": "98d25ee2a490abbc",
+    "pass_hash": "1827fac339283c0df83e7c807bac0b8665038a72d3bab1f2b42d8a20f8ae1912",
+    "role": "member",
+    "member_id": "M-0010",
+    "committees": [],
+    "created": "2026-12-21"
+  }
+]

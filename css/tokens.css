@@ -1,0 +1,59 @@
+/* =========================================================
+   ختم — متغيرات التصميم (Design Tokens)
+   كل الألوان والمسافات في المشروع تُقرأ من هنا.
+   ========================================================= */
+:root {
+  /* الألوان الأساسية */
+  --navy: #0B2545;
+  --blue: #1D5FA8;
+  --amber: #F2A900;
+  --bg: #F6F7F9;
+  --surface: #FFFFFF;
+  --line: #DDE3EC;
+  --muted: #4A5568;
+
+  /* ألوان الحالات (داكنة بما يكفي للتباين على الأبيض) */
+  --ok: #1B7F3B;
+  --warn: #8A5A00;
+  --bad: #B3261E;
+
+  /* درجات مساعدة مشتقة من الهوية */
+  --navy-700: #123A66;
+  --navy-900: #071A33;
+  --blue-600: #174E8C;
+  --blue-soft: #E8F0F9;
+  --amber-soft: #FFF4D6;
+  --ok-soft: #E7F4EB;
+  --warn-soft: #FBF1DD;
+  --bad-soft: #FBEAE9;
+  --muted-soft: #EEF1F5;
+
+  /* الخط */
+  --font: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+  --fs-sm: .875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.5rem;
+
+  /* المسافات */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 16px;
+  --s4: 24px;
+  --s5: 40px;
+
+  /* الأشكال */
+  --radius: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --max: 1040px;
+
+  /* ظلال */
+  --shadow-sm: 0 1px 2px rgba(11, 37, 69, .05), 0 4px 14px rgba(11, 37, 69, .05);
+  --shadow-md: 0 10px 30px rgba(11, 37, 69, .10);
+  --shadow-lg: 0 18px 50px rgba(11, 37, 69, .16);
+
+  /* ارتفاعات ثابتة */
+  --header-h: 68px;
+}
