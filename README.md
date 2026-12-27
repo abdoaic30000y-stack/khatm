@@ -72,8 +72,9 @@ khatm/
 ├─ icons/                 أيقونات PWA 192/512/512-maskable + favicon
 ├─ manifest.json · sw.js · .nojekyll
 ├─ tests/                 e2e.mjs (34 حالة) · cross-browser.mjs (11 فحصًا × 3 متصفحات) · results.json
-├─ docs/                  الملف الفني وملحقاته (Word + PDF + Markdown) + لقطات ومخططات
-└─ .github/workflows/     نشر تلقائي إلى GitHub Pages (pages.yml)
+├─ docs/                  الملف الفني وملحقاته (Word + PDF + HTML للطباعة + Markdown) + لقطات ومخططات
+├─ .github/workflows/     نشر تلقائي إلى GitHub Pages (pages.yml)
+└─ .gitignore
 ```
 
 ## الاختبارات — نتائج حقيقية (2026-12-26)
@@ -105,6 +106,9 @@ $env:PLAYWRIGHT_BROWSERS_PATH="$env:TEMP\khatm-tools\browsers"; node tests\cross
 | دراسة الجدوى الاقتصادية | `docs/دراسة_الجدوى.docx` | `docs/دراسة_الجدوى.pdf` | `docs/دراسة_الجدوى.md` |
 
 مخططات: `docs/assets/diagrams/architecture.svg` و`erd.svg`. لقطات محدثة: `docs/assets/screenshots/`.
+
+- بجانب كل مستند نسخة HTML جاهزة للطباعة (`docs/<الاسم>.html`) تعتمد على `docs/assets/print.css` وخط IBM Plex Sans Arabic المحلي؛ يمكن فتحها في المتصفح وطباعتها A4.
+- **عدد الصفحات المقيس:** الملف الفني **22 صفحة** في PDF (و**24 صفحة** عند العدّ في Microsoft Word 16)، ودليل التشغيل المختصر **صفحة واحدة** في Word وPDF.
 
 ### خطوات ما زالت مطلوبة من الفريق قبل التسليم النهائي
 
