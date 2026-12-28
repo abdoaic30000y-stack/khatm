@@ -4,9 +4,15 @@
 
 > **تنبيه مهني:** هذه النسخة نموذج أولي (Front-end Demo). تسجيل الدخول والصلاحيات وتخزين البيانات **محاكاة على الواجهة** باستخدام `localStorage` و`sessionStorage`؛ البيانات تجريبية بالكامل وأسماء وهمية (`demo.test`). لا توجد مفاتيح سرية ولا بيانات شخصية حقيقية.
 
+> **الموقع المنشور (GitHub Pages):** <https://abdoaic30000y-stack.github.io/khatm/> — **المستودع:** <https://github.com/abdoaic30000y-stack/khatm> (عام، الفرع `main`، نشر تلقائي عبر GitHub Actions مع HTTPS).
+
 ---
 
 ## التشغيل السريع
+
+**النسخة المنشورة مباشرة:** افتح <https://abdoaic30000y-stack.github.io/khatm/> في المتصفح (HTTPS جاهز لتثبيت PWA والعمل دون إنترنت بعد أول زيارة).
+
+للتشغيل المحلي:
 
 1. افتح الطرفية في مجلد المشروع `D:\khatm`.
 2. شغّل خادمًا محليًا بسيطًا (لا تفتح الصفحات عبر `file://` لأن جلب ملفات JSON وService Worker يحتاج HTTP):
@@ -52,7 +58,7 @@
 4. المساعد بحث بالكلمات من قاعدة معرفة وليس نموذجًا توليديًا؛ الربط بنموذج لغوي مقترح عبر خادم وسيط.
 5. التطبيق PWA قابل للتثبيت وليس تطبيقًا أصليًا (APK).
 6. كل الأسماء والبيانات والإجابات تجريبية ولا تمثل النقابة رسميًا.
-7. لم يُجرَ بعد نشر فعلي على GitHub Pages ولا تثبيت على هاتف حقيقي ولا تقرير Lighthouse ولا مقابلات ميدانية؛ الخطوات موثقة في `docs/دليل_النشر.md` و`docs/خطة_الاختبار.md`.
+7. **المنشور على GitHub Pages** (HTTPS، 2026-12-27) ومختبر آليًا عليه من Edge بـ33 ناجحة/1 جزئية/0 فاشلة، لكن **لم يُثبَّت بعد على هاتف حقيقي** ولم يُجرَ تقرير Lighthouse ولا مقابلات ميدانية ولا تسجيل فيديو؛ المتبقي في آخر هذا المستند و`docs/دليل_النشر.md` و`docs/خطة_الاختبار.md`.
 
 ---
 
@@ -71,26 +77,46 @@ khatm/
 ├─ fonts/                 IBM Plex Sans Arabic (woff2) + OFL.txt
 ├─ icons/                 أيقونات PWA 192/512/512-maskable + favicon
 ├─ manifest.json · sw.js · .nojekyll
-├─ tests/                 e2e.mjs (34 حالة) · cross-browser.mjs (11 فحصًا × 3 متصفحات) · results.json
+├─ tests/                 e2e.mjs (34 حالة) · cross-browser.mjs (11 فحصًا × 3 متصفحات) · results.json (محلي) · results-live.json (المنشور) · cross-browser-results.json · cross-browser-live.json
 ├─ docs/                  الملف الفني وملحقاته (Word + PDF + HTML للطباعة + Markdown) + لقطات ومخططات
 ├─ .github/workflows/     نشر تلقائي إلى GitHub Pages (pages.yml)
 └─ .gitignore
 ```
 
-## الاختبارات — نتائج حقيقية (2026-12-26)
+## الاختبارات — نتائج حقيقية (2026-12-26 محليًا و2026-12-27 على المنشور)
 
-- **E2E رئيسي:** 34 حالة (T01–T28 + 6 حالات إضافية) على Microsoft Edge 159 (Chromium) عبر `playwright-core` على خادم محلي — **33 ناجحة، 1 جزئية (T25 تثبيت هاتف يدوي)، 0 فاشلة**، 0 أخطاء Console، 0 أخطاء صفحات، 0 طلبات فاشلة، 0 نوافذ أصلية.
-- **عبر المتصفحات:** 11 فحصًا × 3 محركات (Edge 159، Firefox 162، WebKit 27.2) = **33/33 ناجحة**، 0 أخطاء.
+- **E2E رئيسي محليًا:** 34 حالة (T01–T28 + 6 حالات إضافية) على Microsoft Edge 159 (Chromium) عبر `playwright-core` على خادم محلي — **33 ناجحة، 1 جزئية (T25 تثبيت هاتف يدوي)، 0 فاشلة**، 0 أخطاء Console، 0 أخطاء صفحات، 0 طلبات فاشلة، 0 نوافذ أصلية (`tests/results.json`).
+- **E2E على الموقع المنشور** (`https://abdoaic30000y-stack.github.io/khatm/` عبر HTTPS، 2026-12-27): نفس المجموعة — **33 ناجحة، 1 جزئية (T25)، 0 فاشلة**، 0 أخطاء Console/صفحات/طلبات فاشلة/نوافذ أصلية؛ Service Worker مفعّل ومتحكم و104 أصول مخزنة و`index.html` يعمل دون إنترنت (`tests/results-live.json`).
+- **عبر المتصفحات:** 11 فحصًا × 3 محركات (Edge 159، Firefox 162، WebKit 27.2) = **33/33 ناجحة**، 0 أخطاء — محليًا (`tests/cross-browser-results.json`، 2026-12-26) وعلى الموقع المنشور عبر HTTPS (`tests/cross-browser-live.json`، 2026-12-27).
 - **تدقيق ثابت:** 18 صفحة HTML، CSP موحد وصارم، 0 أنماط/معالجات inline، 0 مراجع مفقودة، 84 أصلًا في قائمة Service Worker، 0 كلمات مرور نصية.
-- التفاصيل الكاملة والقيود: `docs/خطة_الاختبار.pdf` و`tests/results.json` و`tests/cross-browser-results.json`.
+- التفاصيل الكاملة والقيود: `docs/خطة_الاختبار.pdf` وملفات النتائج في `tests/`.
 
 إعادة التشغيل (يتطلب `playwright-core` ومتصفح Edge مثبتًا — التفاصيل في `docs/خطة_الاختبار.md`):
 
 ```powershell
+# محليًا
 python -m http.server 8765 --bind 127.0.0.1
 node tests\e2e.mjs
 $env:PLAYWRIGHT_BROWSERS_PATH="$env:TEMP\khatm-tools\browsers"; node tests\cross-browser.mjs
+# على النسخة المنشورة (بدون خادم محلي)
+$env:KHATM_BASE='https://abdoaic30000y-stack.github.io/khatm/'
+$env:KHATM_OUT='tests\results-live.json'; node tests\e2e.mjs
+$env:KHATM_OUT='tests\cross-browser-live.json'; node tests\cross-browser.mjs
 ```
+
+## النشر على GitHub Pages (منفَّذ — 2026-12-27)
+
+| العنصر | القيمة الفعلية |
+|---|---|
+| المستودع | `https://github.com/abdoaic30000y-stack/khatm` (عام، الفرع `main`) |
+| الموقع | `https://abdoaic30000y-stack.github.io/khatm/` (HTTPS مفروض) |
+| آلية النشر | GitHub Actions: `.github/workflows/pages.yml` ← «Deploy khatm to GitHub Pages»؛ المصدر مضبوط على **GitHub Actions** (Settings ← Pages) |
+| التشغيل الفعلي | Run `52078389789` (المحاولة 2) — كل الخطوات ناجحة: Configure Pages · Upload artifact · Deploy to GitHub Pages |
+| التحقق من الروابط | HTTP 200 لأنواع المحتوى الصحيحة: `index.html`، قوائم، تفاصيل، تحقق، مساعد، دخول، تسجيل، `manifest.json` (JSON)، `sw.js` (JS)، `member.html`، `admin.html`، `js/pages/member.js`، `data/members.json`، صورة اللقطة، و`docs/الملف_الفني.pdf` (PDF) |
+| اختبار النسخة المنشورة | E2E على HTTPS: 33 ناجحة، 1 جزئية (T25)، 0 فاشلة، 0 أخطاء (`tests/results-live.json`)؛ عبر المتصفحات الثلاثة: **33/33** (`tests/cross-browser-live.json`) |
+| تحقق بصري | Brave على الرابط المنشور: `lang=ar dir=rtl`، خط IBM Plex محمَّل محليًا، CSP فعّالة، Service Worker متحكم، صفحة التحقق `?c=ePbyPvYq` تعرض الاسم/التخصص/الفرع/الحالة فقط |
+
+![الصفحة الرئيسية للموقع المنشور على GitHub Pages](docs/assets/screenshots/live-home.jpg)
 
 ## المستندات (مجلد `docs/`)
 
@@ -108,16 +134,16 @@ $env:PLAYWRIGHT_BROWSERS_PATH="$env:TEMP\khatm-tools\browsers"; node tests\cross
 مخططات: `docs/assets/diagrams/architecture.svg` و`erd.svg`. لقطات محدثة: `docs/assets/screenshots/`.
 
 - بجانب كل مستند نسخة HTML جاهزة للطباعة (`docs/<الاسم>.html`) تعتمد على `docs/assets/print.css` وخط IBM Plex Sans Arabic المحلي؛ يمكن فتحها في المتصفح وطباعتها A4.
-- **عدد الصفحات المقيس:** الملف الفني **22 صفحة** في PDF (و**24 صفحة** عند العدّ في Microsoft Word 16)، ودليل التشغيل المختصر **صفحة واحدة** في Word وPDF.
+- **عدد الصفحات المقيس:** الملف الفني **22 صفحة** في PDF (و**24 صفحة** عند العدّ في Microsoft Word 16)، ودليل التشغيل المختصر **صفحة واحدة** في Word وPDF، ودليل النشر **4 صفحات** في Word وPDF.
 
 ### خطوات ما زالت مطلوبة من الفريق قبل التسليم النهائي
 
 - تعبئة بيانات الفريق (الأسماء والأدوار والخبرات والمستندات) وتوقيع بيان الأصالة بعد مراجعته.
-- إنشاء مستودع GitHub عام ودفع المشروع (Git غير مثبت على جهاز الإعداد؛ المستودع المحلي مُهيأ عبر Dulwich والالتزامات جاهزة، وworkflow النشر موجود).
-- نشر الموقع على GitHub Pages وتجربته من هاتف حقيقي (تثبيت PWA + مسح QR من جهاز آخر).
-- تشغيل Lighthouse وحفظ التقرير، وإجراء المقابلات/اختبار المهمة وتحديث بند الأدلة بالأرقام الفعلية.
+- تثبيت الموقع المنشور فعليًا على هاتف Android/iOS حقيقي (Chrome/Safari) والتقاط لقطة بوضع standalone واختبار وضع الطيران، ثم تحديث T25 من «جزئية» إلى «ناجحة» بدليل في `tests/results.json` ودليل النشر.
+- مسح رمز QR من كارت العضو على هاتف آخر للتأكد من فتح رابط التحقق على النطاق المنشور.
+- تشغيل Lighthouse على الرابط المنشور وحفظ التقرير، وإجراء المقابلات/اختبار المهمة وتحديث بند الأدلة بالأرقام الفعلية.
 - تسجيل الفيديو التوضيحي بالصوت إن طلبته اللجنة (السكربت جاهز).
 
 ---
 
-**الإصدار:** 1.0 — 26 ديسمبر 2026 · **المسابقة:** رواد الهندسة الرقمية — نقابة المهندسين بالبحيرة · **آخر موعد للتسليم:** 10 يناير 2027.
+**الإصدار:** 1.0 — 28 ديسمبر 2026 · **المسابقة:** رواد الهندسة الرقمية — نقابة المهندسين بالبحيرة · **آخر موعد للتسليم:** 10 يناير 2027.

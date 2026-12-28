@@ -1,6 +1,7 @@
 /* اختبار عبر المتصفحات: Edge (Chromium) + Firefox + WebKit
    يتطلب: خادم محلي على 8765 + playwright-core + المتصفحات الثلاثة.
-   التشغيل: PLAYWRIGHT_BROWSERS_PATH=<...> node tests/cross-browser.mjs */
+   التشغيل: PLAYWRIGHT_BROWSERS_PATH=<...> node tests/cross-browser.mjs
+   للنسخة المنشورة: KHATM_BASE=https://<الحساب>.github.io/khatm/ KHATM_OUT=tests/cross-browser-live.json */
 import { createRequire } from 'module';
 import path from 'path';
 import os from 'os';
@@ -204,6 +205,6 @@ report.summary = {
   consoleErrors: report.engines.reduce((n, e) => n + e.consoleErrors.length, 0),
   pageErrors: report.engines.reduce((n, e) => n + e.pageErrors.length, 0)
 };
-fs.writeFileSync(path.join(HERE, 'cross-browser-results.json'), JSON.stringify(report, null, 2));
+fs.writeFileSync(process.env.KHATM_OUT || path.join(HERE, 'cross-browser-results.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report.summary));
 process.exit(report.summary.fail ? 1 : 0);
