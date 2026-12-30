@@ -1,12 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ختم">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="نقابة المهندسين بالبحيرة">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0B2545"/><stop offset="1" stop-color="#1D5FA8"/>
+    <linearGradient id="sand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E7B95F"/><stop offset=".55" stop-color="#D9A44C"/><stop offset="1" stop-color="#BE8639"/>
+    </linearGradient>
+    <linearGradient id="grn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2F9250"/><stop offset="1" stop-color="#1B6C3D"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="url(#g)"/>
-  <circle cx="32" cy="32" r="18" fill="none" stroke="#fff" stroke-width="3.4"/>
-  <path d="M32 14a18 18 0 0 1 15.6 9" fill="none" stroke="#F2A900" stroke-width="5" stroke-linecap="round"/>
-  <path d="M24 32.5l6 6 10.5-11.5" fill="none" stroke="#F2A900" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="19.5" cy="20.5" r="1.9" fill="#F2A900"/>
+  <rect width="64" height="64" rx="14" fill="url(#sand)"/>
+  <rect x="1.2" y="1.2" width="61.6" height="61.6" rx="13" fill="none" stroke="#8E5F1E" stroke-opacity=".35" stroke-width="1.6"/>
+  <g fill="#3B2566">
+    <circle cx="27" cy="33" r="13.2"/>
+    <rect x="24.6" y="15.2" width="4.8" height="7" rx="1.2"/>
+    <rect x="24.6" y="43.8" width="4.8" height="7" rx="1.2"/>
+    <rect x="9.2" y="30.6" width="7" height="4.8" rx="1.2"/>
+    <rect x="37.8" y="30.6" width="7" height="4.8" rx="1.2"/>
+    <rect x="24.6" y="15.2" width="4.8" height="7" rx="1.2" transform="rotate(45 27 33)"/>
+    <rect x="24.6" y="43.8" width="4.8" height="7" rx="1.2" transform="rotate(45 27 33)"/>
+    <rect x="9.2" y="30.6" width="7" height="4.8" rx="1.2" transform="rotate(45 27 33)"/>
+    <rect x="37.8" y="30.6" width="7" height="4.8" rx="1.2" transform="rotate(45 27 33)"/>
+  </g>
+  <circle cx="27" cy="33" r="6.6" fill="#D9A44C"/>
+  <path d="M37 5.5 L62 49 H50.5 L37 25.5 Z" fill="url(#grn)"/>
+  <path d="M37 21 L52.5 49 H45 L37 35 Z" fill="#49A868"/>
+  <path d="M37 25.5 L50.5 49" fill="none" stroke="#F3D48B" stroke-width="1.8" stroke-linecap="round"/>
+  <g fill="none" stroke="#241640" stroke-width="2.6" stroke-linecap="round">
+    <path d="M15.5 56.5 C12.5 47 11.5 38 13 26"/>
+    <path d="M9.5 56.5 C6.5 49 6 43 6.8 37"/>
+  </g>
+  <g fill="#241640">
+    <ellipse cx="14.6" cy="24.5" rx="2.3" ry="3.4" transform="rotate(22 14.6 24.5)"/>
+    <ellipse cx="11.2" cy="28.6" rx="2.2" ry="3.2" transform="rotate(38 11.2 28.6)"/>
+    <ellipse cx="16.8" cy="31" rx="2.2" ry="3.2" transform="rotate(-18 16.8 31)"/>
+    <ellipse cx="7.2" cy="35.6" rx="2" ry="3" transform="rotate(40 7.2 35.6)"/>
+  </g>
 </svg>

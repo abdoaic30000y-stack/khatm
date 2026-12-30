@@ -1,5 +1,5 @@
 /* Service Worker لمنصة ختم — cache-first للأصول الثابتة مع تحديث في الخلفية (stale-while-revalidate) */
-const CACHE = 'khatm-v1';
+const CACHE = 'khatm-v2';
 const ASSETS = [
   './', 'index.html', 'list.html', 'item.html', 'contact.html', 'verify.html', 'assistant.html',
   'login.html', 'register.html', 'member.html', 'requests.html',
@@ -23,6 +23,9 @@ const ASSETS = [
   'fonts/ibm-plex-sans-arabic-600-arabic.woff2', 'fonts/ibm-plex-sans-arabic-600-latin.woff2',
   'fonts/ibm-plex-sans-arabic-700-arabic.woff2', 'fonts/ibm-plex-sans-arabic-700-latin.woff2',
   'icons/favicon.svg', 'icons/192.png', 'icons/512.png', 'icons/512-maskable.png',
+  'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/favicon-16.png',
+  'assets/brand/syndicate-logo.jpg', 'assets/brand/syndicate-building.jpg',
+  'assets/brand/syndicate-building-900.jpg', 'assets/brand/syndicate-sign.jpg',
   'assets/covers/news.svg', 'assets/covers/committee.svg', 'assets/covers/offer.svg',
   'assets/covers/job.svg', 'assets/covers/book.svg', 'assets/covers/edu.svg',
   'assets/files/safety-guide.pdf', 'assets/files/project-management.pdf',

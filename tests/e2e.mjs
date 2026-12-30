@@ -1009,7 +1009,7 @@ await T('T25', 'PWA: manifest + أيقونات + Service Worker + العمل د�
   });
   const cacheInfo = await page.evaluate(async () => {
     const keys = await caches.keys();
-    const c = await caches.open('khatm-v1');
+    const c = await caches.open('khatm-v2');
     const reqs = await c.keys();
     const has = async u => !!(await c.match(u));
     return { keys, count: reqs.length, index: await has('index.html'), css: await has('css/components.css'), data: await has('data/faq.json'), sw: await has('sw.js'), pdf: await has('assets/files/safety-guide.pdf') };
@@ -1029,7 +1029,7 @@ await T('T25', 'PWA: manifest + أيقونات + Service Worker + العمل د�
   const manifestOk = manifest.status === 200 && manifest.start === 'member.html' && manifest.display === 'standalone' &&
     manifest.dir === 'rtl' && manifest.lang === 'ar' && manifest.sizes['icons/192.png'] === '200:192x192' &&
     manifest.sizes['icons/512.png'] === '200:512x512' && manifest.fav === 200;
-  const cacheOk = swState.ok && swState.active && controlled && cacheInfo.keys.includes('khatm-v1') &&
+  const cacheOk = swState.ok && swState.active && controlled && cacheInfo.keys.includes('khatm-v2') &&
     cacheInfo.count >= 80 && cacheInfo.index && cacheInfo.css && cacheInfo.data && cacheInfo.pdf;
   return {
     pass: manifestOk && cacheOk && offlineOk,

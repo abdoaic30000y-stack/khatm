@@ -33,13 +33,14 @@ const Admin = (() => {
     const links = PAGES.filter(p => p[2].includes(me.role)).map(p =>
       '<li><a href="' + p[0] + '">' + Icons.svg(p[3]) + '<span>' + esc(p[1]) + '</span></a></li>').join('');
 
-    const brandMark = '<span class="brand__mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7 5.4-5.8"/></svg></span>';
+    const brandLogo = '<img class="brand__logo" src="assets/brand/syndicate-logo.jpg" alt="" width="44" height="44">';
 
     document.body.insertAdjacentHTML('afterbegin',
       '<a class="skip-link" href="#main">تخطي إلى المحتوى</a>' +
       '<aside class="sidebar" aria-label="قائمة الإدارة">' +
-      '<div class="sidebar__brand">' + brandMark +
-      '<div><strong>ختم — لوحة التحكم</strong><span>نموذج تجريبي — نقابة المهندسين بالبحيرة</span></div></div>' +
+      '<span class="tri-strip" aria-hidden="true"></span>' +
+      '<div class="sidebar__brand">' + brandLogo +
+      '<div><strong>ختم — لوحة التحكم</strong><span>نقابة المهندسين بالبحيرة</span></div></div>' +
       '<nav aria-label="أقسام الإدارة"><ul>' + links + '</ul></nav>' +
       '<div class="sidebar__spacer"></div>' +
       '<div class="sidebar__links">' +
@@ -49,7 +50,7 @@ const Admin = (() => {
       '</div>' +
       '<div class="sidebar__user"><strong>' + esc(me.email) + '</strong>' + esc(ROLE_LABEL[me.role] || me.role) +
       (me.committees && me.committees.length ? ' — ' + esc(me.committees.join('، ')) : '') + '</div>' +
-      '<button class="btn btn-secondary" id="out" type="button">' + Icons.svg('logout', 'icon icon-sm') + ' تسجيل الخروج</button>' +
+      '<button class="btn btn-secondary" id="out" type="button" aria-label="تسجيل الخروج">' + Icons.svg('logout', 'icon icon-sm') + '<span class="btn-label"> تسجيل الخروج</span></button>' +
       '</aside>');
 
     $('#out').addEventListener('click', Auth.logout);

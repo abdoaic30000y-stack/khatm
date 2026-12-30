@@ -6,16 +6,18 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>تسجيل الدخول | ختم</title>
   <meta name="description" content="تسجيل الدخول إلى منصة ختم لنقابة المهندسين بالبحيرة">
-  <meta name="theme-color" content="#0B2545">
+  <meta name="theme-color" content="#3B2667">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/192.png">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="icons/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
-<body>
+<body class="no-bottom-nav">
   <main id="main" tabindex="-1">
     <section class="auth-page">
       <div class="wrap">
@@ -23,8 +25,8 @@
           <div class="card auth-card">
             <div class="auth-card__head">
               <a class="brand" href="index.html" aria-label="ختم — الصفحة الرئيسية">
-                <span class="brand__mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7 5.4-5.8"/></svg></span>
-                <span class="brand__text"><span class="brand__name">ختم</span><span class="brand__sub">نقابة المهندسين بالبحيرة — نموذج تجريبي</span></span>
+                <img class="brand__logo" src="assets/brand/syndicate-logo.jpg" alt="" width="44" height="44">
+                <span class="brand__text"><span class="brand__name">ختم</span><span class="brand__sub">نقابة المهندسين بالبحيرة</span></span>
               </a>
               <h1>تسجيل الدخول</h1>
               <p>ادخل إلى حسابك للوصول إلى كارت العضو أو لوحة التحكم.</p>
@@ -55,6 +57,10 @@
           </div>
 
           <aside class="auth-side" aria-label="حسابات تجريبية">
+            <div class="auth-side__brand">
+              <img src="assets/brand/syndicate-logo.jpg" alt="شعار نقابة المهندسين بالبحيرة" width="56" height="56">
+              <div><strong>نقابة المهندسين بالبحيرة</strong><span>منصة «ختم» — نموذج تجريبي</span></div>
+            </div>
             <div class="card">
               <h2>حسابات تجريبية جاهزة</h2>
               <p class="muted small">اضغط «استخدم» لملء البيانات تلقائيًا. جميع الحسابات وكلمات المرور تجريبية وبياناتها وهمية.</p>

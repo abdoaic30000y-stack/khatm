@@ -1,22 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="غلاف تجريدي">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="الأخبار والإعلانات">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0B2545"/><stop offset="1" stop-color="#1D5FA8"/>
+      <stop offset="0" stop-color="#231541"/><stop offset="1" stop-color="#3B2566"/>
     </linearGradient>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.4" fill="#fff" opacity=".13"/>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="640" height="360" fill="url(#bg)"/>
-  <rect width="640" height="360" fill="url(#dots)"/>
-  <circle cx="575" cy="52" r="130" fill="#F2A900" opacity=".20"/>
-  <circle cx="65" cy="330" r="150" fill="#fff" opacity=".07"/>
-  <path d="M0 300 C160 250 300 350 640 270 L640 360 L0 360 Z" fill="#071A33" opacity=".35"/>
-  <g transform="translate(320 170)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+  <rect width="640" height="360" fill="url(#grid)"/>
+  <circle cx="588" cy="34" r="150" fill="#D9A441" opacity=".16"/>
+  <circle cx="40" cy="346" r="165" fill="#fff" opacity=".05"/>
+  <path d="M0 302 C170 256 330 346 640 274 L640 360 L0 360 Z" fill="#120A22" opacity=".30"/>
+  <g opacity=".22" fill="none" stroke="#D9A441" stroke-width="10">
+    <circle cx="92" cy="72" r="34"/><path d="M92 26v14M92 104v14M46 72h14M124 72h14M60 40l10 10M114 94l10 10M124 40l-10 10M70 94l-10 10"/>
+  </g>
+  <path d="M0 0h640v10H0z" fill="#D9A441" opacity=".9"/>
+  <path d="M0 0h213v10H0z" fill="#3B2566"/><path d="M213 0h214v10H213z" fill="#1E7A46"/>
+  <g transform="translate(320 178)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".96">
     
-    <rect x="-95" y="-70" width="190" height="140" rx="16"/>
-    <path d="M-60 -35h70M-60 0h120M-60 35h90"/>
-    <rect x="-95" y="-70" width="34" height="140" rx="10" fill="#F2A900" stroke="none" opacity=".9"/>
-  
+    <rect x="-96" y="-70" width="192" height="140" rx="14"/>
+    <path d="M-62 -36h72M-62 0h124M-62 36h92"/>
+    <rect x="-96" y="-70" width="32" height="140" rx="10" fill="#D9A441" stroke="none" opacity=".95"/>
+
   </g>
 </svg>

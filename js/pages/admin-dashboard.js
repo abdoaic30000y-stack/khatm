@@ -61,7 +61,7 @@
     }
     Chart.defaults.font.family = "'IBM Plex Sans Arabic', system-ui, 'Segoe UI', Tahoma, sans-serif";
     Chart.defaults.font.size = 12;
-    Chart.defaults.color = '#4A5A72';
+    Chart.defaults.color = '#675C76';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rtlLegend = { rtl: true, textDirection: 'rtl', position: 'bottom', labels: { boxWidth: 14, padding: 14, usePointStyle: true } };
 
@@ -72,7 +72,7 @@
       type: 'bar',
       data: {
         labels: typeKeys.map(k => Content.TYPES[k]),
-        datasets: [{ label: 'عدد العناصر', data: typeKeys.map(k => byType[k]), backgroundColor: '#1D5FA8', borderRadius: 6, maxBarThickness: 42 }]
+        datasets: [{ label: 'عدد العناصر', data: typeKeys.map(k => byType[k]), backgroundColor: '#3B2667', borderRadius: 5, maxBarThickness: 42 }]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
@@ -80,18 +80,18 @@
         plugins: { legend: { display: false, rtl: true, textDirection: 'rtl' },
           tooltip: { rtl: true, textDirection: 'rtl' } },
         scales: {
-          y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#E5EBF2' } },
+          y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#E6DAC5' } },
           x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: false, callback: function (v) { const l = this.getLabelForValue(v); return l.length > 14 ? l.slice(0, 13) + '…' : l; } } }
         }
       }
     });
 
-    const colors = ['#8A5A00', '#1D5FA8', '#1B7F3B', '#0B2545'];
+    const colors = ['#B57A1E', '#3B2667', '#1E7A46', '#241640'];
     new Chart($('#stageChart'), {
       type: 'doughnut',
       data: {
         labels: STAGES.map(s => STAGE_LABEL[s]),
-        datasets: [{ data: STAGES.map(s => requests.filter(r => r.stage === s).length), backgroundColor: colors, borderColor: '#fff', borderWidth: 2 }]
+        datasets: [{ data: STAGES.map(s => requests.filter(r => r.stage === s).length), backgroundColor: colors, borderColor: '#FFFDF8', borderWidth: 2 }]
       },
       options: {
         responsive: true, maintainAspectRatio: false, cutout: '58%',
