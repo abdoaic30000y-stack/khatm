@@ -58,7 +58,7 @@
 4. المساعد بحث بالكلمات من قاعدة معرفة وليس نموذجًا توليديًا؛ الربط بنموذج لغوي مقترح عبر خادم وسيط.
 5. التطبيق PWA قابل للتثبيت وليس تطبيقًا أصليًا (APK).
 6. كل الأسماء والبيانات والإجابات تجريبية ولا تمثل النقابة رسميًا.
-7. **المنشور على GitHub Pages** (HTTPS، 2026-12-27) ومختبر آليًا عليه من Edge بـ33 ناجحة/1 جزئية/0 فاشلة، لكن **لم يُثبَّت بعد على هاتف حقيقي** ولم يُجرَ تقرير Lighthouse ولا مقابلات ميدانية ولا تسجيل فيديو؛ المتبقي في آخر هذا المستند و`docs/دليل_النشر.md` و`docs/خطة_الاختبار.md`.
+7. **المنشور على GitHub Pages** (HTTPS، 2026-12-31) ومختبر آليًا عليه من Edge بـ33 ناجحة/1 جزئية/0 فاشلة، لكن **لم يُثبَّت بعد على هاتف حقيقي** ولم يُجرَ تقرير Lighthouse ولا مقابلات ميدانية ولا تسجيل فيديو؛ المتبقي في آخر هذا المستند و`docs/دليل_النشر.md` و`docs/خطة_الاختبار.md`.
 
 ---
 
@@ -83,11 +83,11 @@ khatm/
 └─ .gitignore
 ```
 
-## الاختبارات — نتائج حقيقية (2026-12-30 محليًا بعد إعادة التصميم، و2026-12-27 على المنشور قبل إعادة التصميم)
+## الاختبارات — نتائج حقيقية (2026-12-30 محليًا و2026-12-31 على النسخة المنشورة، بعد إعادة التصميم)
 
 - **E2E رئيسي محليًا:** 34 حالة (T01–T28 + 6 حالات إضافية) على Microsoft Edge 159 (Chromium) عبر `playwright-core` على خادم محلي — **33 ناجحة، 1 جزئية (T25 تثبيت هاتف يدوي)، 0 فاشلة**، 0 أخطاء Console، 0 أخطاء صفحات، 0 طلبات فاشلة، 0 نوافذ أصلية (`tests/results.json`).
-- **E2E على الموقع المنشور** (`https://abdoaic30000y-stack.github.io/khatm/` عبر HTTPS، 2026-12-27): نفس المجموعة — **33 ناجحة، 1 جزئية (T25)، 0 فاشلة**، 0 أخطاء Console/صفحات/طلبات فاشلة/نوافذ أصلية؛ Service Worker مفعّل ومتحكم و104 أصول مخزنة و`index.html` يعمل دون إنترنت (`tests/results-live.json`).
-- **عبر المتصفحات:** 11 فحصًا × 3 محركات (Edge 159، Firefox 162، WebKit 27.2) = **33/33 ناجحة**، 0 أخطاء — محليًا (`tests/cross-browser-results.json`، 2026-12-30) وعلى الموقع المنشور عبر HTTPS (`tests/cross-browser-live.json`، 2026-12-27).
+- **E2E على الموقع المنشور** (`https://abdoaic30000y-stack.github.io/khatm/` عبر HTTPS، 2026-12-31): نفس المجموعة — **33 ناجحة، 1 جزئية (T25)، 0 فاشلة**، 0 أخطاء Console/صفحات/طلبات فاشلة/نوافذ أصلية؛ Service Worker مفعّل ومتحكم و111 أصلًا مخزنًا و`index.html` يعمل دون إنترنت (`tests/results-live.json`).
+- **عبر المتصفحات:** 11 فحصًا × 3 محركات (Edge 159، Firefox 162، WebKit 27.2) = **33/33 ناجحة**، 0 أخطاء — محليًا (`tests/cross-browser-results.json`، 2026-12-30) وعلى الموقع المنشور عبر HTTPS (`tests/cross-browser-live.json`، 2026-12-31).
 - **تدقيق ثابت:** 18 صفحة HTML، CSP موحد وصارم، 0 أنماط/معالجات inline، 0 مراجع مفقودة، 91 أصلًا في قائمة Service Worker، 0 كلمات مرور نصية.
 - التفاصيل الكاملة والقيود: `docs/خطة_الاختبار.pdf` وملفات النتائج في `tests/`.
 
@@ -104,17 +104,17 @@ $env:KHATM_OUT='tests\results-live.json'; node tests\e2e.mjs
 $env:KHATM_OUT='tests\cross-browser-live.json'; node tests\cross-browser.mjs
 ```
 
-## النشر على GitHub Pages (منفَّذ — 2026-12-27)
+## النشر على GitHub Pages (منفَّذ — 2026-12-31)
 
 | العنصر | القيمة الفعلية |
 |---|---|
 | المستودع | `https://github.com/abdoaic30000y-stack/khatm` (عام، الفرع `main`) |
 | الموقع | `https://abdoaic30000y-stack.github.io/khatm/` (HTTPS مفروض) |
 | آلية النشر | GitHub Actions: `.github/workflows/pages.yml` ← «Deploy khatm to GitHub Pages»؛ المصدر مضبوط على **GitHub Actions** (Settings ← Pages) |
-| التشغيل الفعلي | Run `52078389789` (المحاولة 2) — كل الخطوات ناجحة: Configure Pages · Upload artifact · Deploy to GitHub Pages |
+| التشغيل الفعلي | Run `53025547673` — كل الخطوات ناجحة: Configure Pages · Upload artifact · Deploy to GitHub Pages (الالتزام `d3d20774d8` بعد إعادة التصميم) |
 | التحقق من الروابط | HTTP 200 لأنواع المحتوى الصحيحة: `index.html`، قوائم، تفاصيل، تحقق، مساعد، دخول، تسجيل، `manifest.json` (JSON)، `sw.js` (JS)، `member.html`، `admin.html`، `js/pages/member.js`، `data/members.json`، صورة اللقطة، و`docs/الملف_الفني.pdf` (PDF) |
-| اختبار النسخة المنشورة | E2E على HTTPS: 33 ناجحة، 1 جزئية (T25)، 0 فاشلة، 0 أخطاء (`tests/results-live.json`)؛ عبر المتصفحات الثلاثة: **33/33** (`tests/cross-browser-live.json`) |
-| تحقق بصري | Brave على الرابط المنشور: `lang=ar dir=rtl`، خط IBM Plex محمَّل محليًا، CSP فعّالة، Service Worker متحكم، صفحة التحقق `?c=ePbyPvYq` تعرض الاسم/التخصص/الفرع/الحالة فقط |
+| اختبار النسخة المنشورة | E2E على HTTPS (2026-12-31): 33 ناجحة، 1 جزئية (T25)، 0 فاشلة، 0 أخطاء، و111 أصلًا في ذاكرة Service Worker (`tests/results-live.json`)؛ عبر المتصفحات الثلاثة: **33/33** (`tests/cross-browser-live.json`) |
+| تحقق بصري | Edge 159 (Chromium) على الرابط المنشور بعد إعادة التصميم: الشعار الرسمي وهوية النقابة ظاهران، `lang=ar dir=rtl`، خط IBM Plex محمَّل محليًا، CSP فعّالة، Service Worker متحكم، صفحة التحقق `?c=ePbyPvYq` تعرض الاسم/التخصص/الفرع/الحالة فقط، واللقطة محدثة بتاريخ 2026-12-31 (`docs/assets/screenshots/live-home.jpg`) |
 
 ![الصفحة الرئيسية للموقع المنشور على GitHub Pages](docs/assets/screenshots/live-home.jpg)
 
@@ -146,4 +146,4 @@ $env:KHATM_OUT='tests\cross-browser-live.json'; node tests\cross-browser.mjs
 
 ---
 
-**الإصدار:** 1.0 — 28 ديسمبر 2026 · **المسابقة:** رواد الهندسة الرقمية — نقابة المهندسين بالبحيرة · **آخر موعد للتسليم:** 10 يناير 2027.
+**الإصدار:** 1.0 — 31 ديسمبر 2026 · **المسابقة:** رواد الهندسة الرقمية — نقابة المهندسين بالبحيرة · **آخر موعد للتسليم:** 10 يناير 2027.
